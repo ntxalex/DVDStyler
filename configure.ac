@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 dnl initialization
-AC_INIT([DVDStyler],[3.4],[http://www.dvdstyler.org])
+AC_INIT([DVDStyler],[3.3],[http://www.dvdstyler.org])
 CURRENT_YEAR=`date +%Y`
 AC_SUBST([CURRENT_YEAR])
 AC_CANONICAL_TARGET
