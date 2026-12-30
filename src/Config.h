@@ -67,13 +67,8 @@ const int DEF_DVD_RESERVED_SPACE = 0; // KB
 #endif
 const bool DEF_USE_MPLEX = false;
 const bool DEF_USE_MPLEX_FOR_MENUS = true;
-#ifdef USE_FFMPEG
 const wxString DEF_AVCONV_CMD    = _T("ffmpeg");
 const wxString DEF_PLAY_CMD    = _T("ffplay");
-#else
-const wxString DEF_AVCONV_CMD    = _T("avconv");
-const wxString DEF_PLAY_CMD    = _T("avplay");
-#endif
 #ifdef __WXMSW__
 	const wxString DEF_ENCODER   = _T("ffmpeg-vbr");
 #else

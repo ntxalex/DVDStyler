@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 dnl initialization
-AC_INIT([DVDStyler],[3.3b6-wj],[http://www.dvdstyler.org])
+AC_INIT([DVDStyler],[3.3b7],[http://www.dvdstyler.org])
 AC_CANONICAL_TARGET
 AM_INIT_AUTOMAKE
 AM_MAINTAINER_MODE
@@ -156,18 +156,13 @@ AC_SUBST(CFLAGS)
 AC_SUBST(CXXFLAGS)
 AC_SUBST(WX_CONFIG_NAME)
 
-dnl check avconv
-AC_PATH_PROG(AVCONV_PATH, avconv, "")
-if test "x$AVCONV_PATH" = x; then
-	dnl check ffmpeg
-	AC_PATH_PROG(FFMPEG_PATH, ffmpeg, "")
-	if test "x$FFMPEG_PATH" = x; then
-	  AC_MSG_ERROR([
-	    DVDStyler requires libav or ffmpeg tools.
-	    Please check that avconv or ffmpeg is in path.
-	])
-	fi
-	CXXFLAGS="$CXXFLAGS -DUSE_FFMPEG=1"
+dnl check ffmpeg
+AC_PATH_PROG(FFMPEG_PATH, ffmpeg, "")
+if test "x$FFMPEG_PATH" = x; then
+  AC_MSG_ERROR([
+    DVDStyler requires ffmpeg tools.
+    Please check that ffmpeg is in path.
+])
 fi
 
 dnl check msgfmt

@@ -14,6 +14,7 @@
 #include <wxVillaLib/ProgramProcess.h>
 #include <wxVillaLib/PipeExecute.h>
 #include <wx/regex.h>
+#undef DeleteFile
 class wxProgressDialog;
 
 class ProcessExecute: public wxPipeExecute {

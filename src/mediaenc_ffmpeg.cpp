@@ -139,9 +139,7 @@ AVOutputFormat* outputFormat = NULL;
 	// write the stream header
 	AVDictionary *opts = NULL;
 	av_dict_set(&opts, "packet_size", "2048", 0);
-#ifdef USE_FFMPEG
 	av_dict_set(&opts, "muxrate", "10080000", 0); // from mplex project: data_rate = 1260000. mux_rate = data_rate * 8
-#endif
 	char tmpstr[48];
 	snprintf(tmpstr, sizeof(tmpstr), "%i", (int)(0.5 * AV_TIME_BASE));
 	av_dict_set(&opts, "preload", tmpstr, 0);

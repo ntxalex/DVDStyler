@@ -1,5 +1,5 @@
 #include <wx/msw/wx.rc>
-#include "../Version.h"
+#include "Version.h"
 
 wxCURSOR_MOVE			CURSOR  DISCARDABLE     "src/rc/move.cur"
 wxCURSOR_ROTATE			CURSOR  DISCARDABLE     "src/rc/rotate.cur"
@@ -11,14 +11,14 @@ BEGIN
     BEGIN
         BLOCK "040904E4"
         BEGIN
-            VALUE "CompanyName",        "Thüring IT-Consulting\0"
+            VALUE "CompanyName",        "ThÃ¼ring IT-Consulting\0"
             VALUE "ProductName",        "DVDStyler\0"
             VALUE "ProductVersion",     APP_VERSION_STR "\0"
             VALUE "FileDescription",    "Free DVD authoring application to create professional-looking DVDs.\0"
             VALUE "FileVersion",        APP_VERSION_STR "\0"
             VALUE "InternalName",       "DVDStyler\0"
             VALUE "OriginalFilename",   "DVDStyler.exe\0"
-            VALUE "LegalCopyright",     "Copyright © " APP_COPYRIGHT_YEARS " Alex Thüring\0"
+            VALUE "LegalCopyright",     "Copyright Â© " APP_COPYRIGHT_YEARS " Alex ThÃ¼ring\0"
             VALUE "LegalTrademarks1",   "All Rights Reserved\0"
         END
     END
