@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 dnl initialization
-AC_INIT([DVDStyler],[3.3b4],[http://www.dvdstyler.org])
+AC_INIT([DVDStyler],[3.3b6-wj],[http://www.dvdstyler.org])
 AC_CANONICAL_TARGET
 AM_INIT_AUTOMAKE
 AM_MAINTAINER_MODE
@@ -134,7 +134,21 @@ PKG_CHECK_MODULES(LIBUDEV, libudev, [CXXFLAGS="$CXXFLAGS $LIBUDEV_CFLAGS -DHAVE_
 PKG_CHECK_MODULES(LIBDBUS, dbus-1, [CXXFLAGS="$CXXFLAGS $LIBDBUS_CFLAGS -DHAVE_LIBDBUS";LIBS="$LIBS $LIBDBUS_LIBS"],
   AC_MSG_WARN([libdbus is missing - the option to turn off computer will not be available]))
 
-CXXFLAGS="$CXXFLAGS -DDATADIR=\\\"$datadir/$PACKAGE\\\""
+case "${host_os}" in
+	mingw*|cygwin*)
+		dnl DATADIR is a type in the Windows headers (objidl.h); data files are
+		dnl found relative to the executable there anyway.
+		dnl Include <windows.h> (via wx) before anything else, so its macros
+		dnl (DeleteFile etc.) apply to every header alike, and its "byte"
+		dnl typedef is declared before any "using namespace std".
+		CXXFLAGS="$CXXFLAGS -include wx/msw/wrapwin.h"
+		dnl COM (taskbar progress) and SetupAPI (drive list) libraries
+		LIBS="$LIBS -lole32 -luuid -lsetupapi"
+		;;
+	*)
+		CXXFLAGS="$CXXFLAGS -DDATADIR=\\\"$datadir/$PACKAGE\\\""
+		;;
+esac
 
 dnl vars
 AC_SUBST(LDFLAGS)
@@ -215,6 +229,10 @@ case "${host_os}" in
 		;;
 esac
 AM_CONDITIONAL([OSX], [test x$osx = xtrue])
+case "${host_os}" in
+	mingw*|cygwin*) windows=true ;;
+esac
+AM_CONDITIONAL([WINDOWS], [test x$windows = xtrue])
 
 dnl create Makefiles
 AC_CONFIG_FILES([
