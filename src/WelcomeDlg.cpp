@@ -88,7 +88,7 @@ void WelcomeDlg::CreatePropPanel(wxSizer* sizer) {
 			m_listBox->Append(history.GetHistoryFile(i));
 	openPrjSizer->Add(m_listBox, 1, wxEXPAND|wxTOP, 4);
 	
-	sizer->Add(new wxStaticLine(this, wxID_ANY), 0, wxALIGN_CENTER_VERTICAL|wxEXPAND|wxTOP, 8);
+	sizer->Add(new wxStaticLine(this, wxID_ANY), 0, wxEXPAND|wxTOP, 8);
 }
 
 bool WelcomeDlg::SetValues() {

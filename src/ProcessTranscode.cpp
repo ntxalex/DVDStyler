@@ -13,7 +13,6 @@
 #include "Config.h"
 #include "mediaenc_ffmpeg.h"
 #include "mediatrc_ffmpeg.h"
-#include <wx/progdlg.h>
 
 /** Returns audio extenstion */
 wxString ProcessTranscode::GetAudioExt(AudioFormat srcFormat, AudioFormat dstFormat) {

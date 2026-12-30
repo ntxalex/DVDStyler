@@ -30,14 +30,6 @@
 #include <wx/tooltip.h>
 #include <wx/richtooltip.h>
 #include <wx/wx.h>
-#if !wxCHECK_VERSION(2,9,0)
-#define wxBitmapToggleButton wxToggleBitmapButton
-#endif
-#ifdef __WXMSW__
-#include <setupapi.h>
-#include "wx/msw/private.h"  
-#endif
-
 #include "rc/delete.png.h"
 
 #include <wx/arrimpl.cpp>
@@ -770,9 +762,7 @@ void wxPropDlg::OnSelectColour(wxCommandEvent& event) {
 	((wxButton*) event.GetEventObject())->GetName().Mid(12).ToLong(&index);
 	ColourPanel* panel = ((ColourPanel*) m_controls[index]);
 	m_colourData.SetColour(panel->GetColour());
-#if wxCHECK_VERSION(3,1,0)
 	m_colourData.SetChooseAlpha(true);
-#endif
 #ifdef USE_GENERIC_COLOURDLG
 	wxGenericColourDialog dialog(propWindow, &m_colourData);
 #else
