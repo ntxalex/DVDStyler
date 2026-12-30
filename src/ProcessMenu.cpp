@@ -10,6 +10,7 @@
 #include <wxSVG/SVGDocument.h>
 #include <wxSVG/SVGImageElement.h>
 #include <wxSVG/mediadec_ffmpeg.h>
+#undef DeleteFile
 
 #define WARNING_MPLEX_MSG wxT("Warning: using of mplex (mjpegs-tool) for generation of menus with audio is disabled. This can produce not compliant DVD.")
 
