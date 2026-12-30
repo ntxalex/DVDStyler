@@ -44,7 +44,7 @@ jobs:
             xmlto docbook-xsl gettext gettext-devel
           pacboy: >-
             toolchain:p pkgconf:p
-            wxwidgets3.2-msw:p wxsvg-wx3.2:p ffmpeg:p libexif:p fontconfig:p
+            wxwidgets3.4-msw:p wxsvg-wx3.4:p ffmpeg:p libexif:p fontconfig:p
             libjpeg-turbo:p libpng:p libxml2:p freetype:p fribidi:p libiconv:p
             libdvdread:p innoextract:p
 
