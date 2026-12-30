@@ -157,12 +157,9 @@ wxString Stream::GetAllAudioFilters(bool forCacheEntry) {
 	if (GetDestinationFormat() >= afAC3 && GetChannelNumber() > 0) {
 		if (result.length())
 			result += wxT(',');
-#ifdef USE_FFMPEG
 		if (GetChannelNumber() == 6)
 			result += wxT("aformat=channel_layouts=5.1,pan=5.1|c0=c0|c1=c1|c2=0.5*c0+0.5*c1|c3=c3|c4=c4|c5=c5");
-		else
-#endif
-		if (GetChannelNumber() == 2)
+		else if (GetChannelNumber() == 2)
 			result += wxString::Format(wxT("aformat=channel_layouts=stereo"), GetChannelNumber());
 		else
 			result += wxString::Format(wxT("aformat=channel_layouts=%d"), GetChannelNumber());

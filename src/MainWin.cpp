@@ -375,7 +375,7 @@ void MainWin::do_layout() {
     // begin wxGlade: MainWin::do_layout
     wxBoxSizer* mainWinSizer = new wxBoxSizer(wxHORIZONTAL);
     wxBoxSizer* thumbSizer = new wxBoxSizer(wxVERTICAL);
-    thumbSizer->Add(m_thumbLabel, 0, wxEXPAND|wxALIGN_CENTER_HORIZONTAL, 0);
+    thumbSizer->Add(m_thumbLabel, 0, wxEXPAND, 0);
     thumbSizer->Add(m_thumbnails, 1, wxEXPAND, 0);
     m_thumbPanel->SetSizer(thumbSizer);
     m_splitterThumb->SplitVertically(m_thumbPanel, m_menuEditor, 10);

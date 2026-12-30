@@ -88,14 +88,7 @@ bool DVDStyler::OnInit() {
 #endif
 	
 	wxInitAllImageHandlers();
-#if !wxCHECK_VERSION(2,9,0)
-	// load new jpeg handler (with scale option)
-	if (!wxImage::RemoveHandler(_T("JPEG file")))
-		wxMessageBox(_T("Error: Can't remove old JPEG handler"));
-	wxImage::InsertHandler(new wxJPGHandler);
-#endif
 	wxImage::InsertHandler(new wxSVGHandler);
-	
     wxFileSystem::AddHandler(new wxZipFSHandler);
 
 	wxThumbnailFactory::InitGnome(APP_NAME.mb_str(), APP_VERSION.mb_str(), argc, (char**)argv);

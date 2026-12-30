@@ -138,9 +138,7 @@ bool wxFfmpegMediaTranscoder::SetOutputFile(const wxString& fileName, VideoForma
 		AddVideoOption(wxT("bufsize"), 0, wxT("1835008")); // 224*1024*8;
 
 		AddOption(wxT("packetsize"), wxT("2048"));  // from www.mpucoder.com: DVD sectors contain 2048 bytes of data, this is also the size of one pack.
-#ifdef USE_FFMPEG
 		AddOption(wxT("muxrate"), wxT("10080000")); // from mplex project: data_rate = 1260000. mux_rate = data_rate * 50
-#endif
 		// force key frames at chapter marks
 		if (m_chapterList.length())
 			AddOption(wxT("force_key_frames"), m_chapterList);
