@@ -42,7 +42,7 @@ dvdvml.cpp: dvdvml.l
 	$(FLEX) -s -B -Cem -o$@ -Pdvdvm $<
 
 dvdvmy.cpp dvdvmy.h: dvdvmy.y
-	$(BISON) -o dvdvmy.cpp -d -p dvdvm $<
+	$(BISON) --defines=dvdvmy.h -o dvdvmy.cpp -d -p dvdvm $<
 
 dvdvml.o: dvdvmy.h
 
