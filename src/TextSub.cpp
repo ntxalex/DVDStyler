@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TextSub.cpp
-// Purpose:     The class to store a DVD TextSub parameters
-// Author:      Alex Thuering
-// Created:	    09.04.2011
-// RCS-ID:      $Id: TextSub.cpp,v 1.7 2016/04/19 23:09:52 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "TextSub.h"
 #include "Utils.h"

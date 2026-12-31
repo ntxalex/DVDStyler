@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TitlesetManager.h
-// Purpose:     Titleset Manager
-// Author:      Alex Thuering
-// Created:	27.01.2003
-// RCS-ID:      $Id: TitlesetManager.cpp,v 1.109 2017/11/25 15:56:34 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "TitlesetManager.h"
 #include "MainWin.h"

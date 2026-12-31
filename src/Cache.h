@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Cache.h
-// Purpose:     Manage cache of transcoded files
-// Author:      Alex Thuering
-// Created:     29.08.2008
-// RCS-ID:      $Id: Cache.h,v 1.8 2016/12/13 20:17:07 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DVDSTYLER_CACHE_H
 #define DVDSTYLER_CACHE_H
@@ -27,10 +20,10 @@ public:
 	
 	bool operator==(const CacheEntry& entry) const;
 	
-	inline int GetIdx() const { return m_idx; }
-	inline const wxString& GetVideoFile() const { return m_videoFile; }
-	inline bool IsUsed() const { return m_used; }
-	inline void SetUsed(bool used) { m_used = used; }
+	int GetIdx() const { return m_idx; }
+	const wxString& GetVideoFile() const { return m_videoFile; }
+	bool IsUsed() const { return m_used; }
+	void SetUsed(bool used) { m_used = used; }
 	wxSvgXmlNode* GetXML();
 	bool PutXML(wxSvgXmlNode* node);
 	

@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuCellsDlg.cpp
-// Purpose:     The menu cells dialog
-// Author:      Alex Thuering
-// Created:     10.01.2012
-// RCS-ID:      $Id: MenuCellsDlg.cpp,v 1.7 2016/01/06 21:10:04 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "MenuCellsDlg.h"
 #include "MenuPropDlg.h"
 #include "Utils.h"

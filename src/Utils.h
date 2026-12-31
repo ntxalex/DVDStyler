@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Utils.h
-// Purpose:     Miscellaneous utilities
-// Author:      Alex Thuering
-// Created:		06.04.2008
-// RCS-ID:      $Id: Utils.h,v 1.10 2015/11/29 17:27:53 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef UTILS_H
 #define UTILS_H

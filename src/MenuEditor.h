@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuEditor.h
-// Purpose:     The widget to edit a DVD Menu
-// Author:      Alex Thuering
-// Created:	11.10.2003
-// RCS-ID:      $Id: MenuEditor.h,v 1.28 2014/08/27 17:11:14 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef MENUEDITOR_H
 #define MENUEDITOR_H

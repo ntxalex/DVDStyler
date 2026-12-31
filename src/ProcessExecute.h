@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessExecute.h
-// Author:      Alex Thuering
-// Created:     27.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessExecute.h,v 1.10 2016/08/05 07:16:27 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_EXECUTE_H
 #define DS_PROCESS_EXECUTE_H
@@ -14,15 +8,14 @@
 #include <wxVillaLib/ProgramProcess.h>
 #include <wxVillaLib/PipeExecute.h>
 #include <wx/regex.h>
-#undef DeleteFile
 class wxProgressDialog;
 
 class ProcessExecute: public wxPipeExecute {
 public:
 	ProcessExecute(ProgressDlg* progressDlg): m_progressDlg(progressDlg) {}
-	virtual ~ProcessExecute() {};
+	~ProcessExecute() override {};
 
-	bool Execute(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString) {
+	bool Execute(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString) override {
 		m_progressDlg->AddDetailMsg(_("Executing command: ") + command);
 		return wxPipeExecute::Execute(command, inputFile, outputFile);
 	}
@@ -31,7 +24,7 @@ public:
 		m_progressDlg->AddDetailText(line + _T("\n"));
 	}
 
-	virtual bool IsCanceled() {
+	bool IsCanceled() override {
 		return m_progressDlg->WasCanceled();
 	}
 
@@ -47,9 +40,10 @@ public:
 		m_filterPattern.Compile(filter,wxRE_ICASE);
 		m_initSubStep = m_progressDlg->GetSubStep();
 	}
-	virtual ~ProgressExecute() {};
 
-	virtual void ProcessOutput(wxString line) {
+	~ProgressExecute() override {};
+
+	void ProcessOutput(wxString line) override {
 		// get last output if program is using \b (remove \b at begin/end, then get text after last \b)
 		while (line.at(0) == wxT('\b'))
 			line.Remove(0, 1);

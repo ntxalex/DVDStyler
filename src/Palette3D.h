@@ -1,12 +1,5 @@
-///////////////////////////////////////////////////////////////////////////////
-// Name:        Palettes3D.h
-// Purpose:     The class to create and store palette with 3 colours per entry 
-// Author:      Alex Thuering
-// Created:     05.11.2006
-// RCS-ID:      $Id: Palette3D.h,v 1.3 2011/07/16 18:56:33 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-///////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef PALETTE_3D_H
 #define PALETTE_3D_H

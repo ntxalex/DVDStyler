@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SingleThumbnailDlg.h
-// Purpose:     Single thumbnail dialog
-// Author:      Alex Thuering
-// Created:     07.01.2014
-// RCS-ID:      $Id: SingleThumbnailDlg.h,v 1.1 2014/01/08 19:35:36 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #ifndef SINGLETHUMBNAILDLG_H
 #define SINGLETHUMBNAILDLG_H
 

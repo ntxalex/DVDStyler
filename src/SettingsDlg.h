@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SettingsDlg.h
-// Purpose:     Settings dialog
-// Author:      Alex Thuering
-// Created:     27.03.2004
-// RCS-ID:      $Id: SettingsDlg.h,v 1.11 2016/07/27 14:00:23 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef SETTINGS_DLG_H
 #define SETTINGS_DLG_H
@@ -18,11 +11,11 @@ class Cache;
 class SettingsDlg: public wxPropDlg {
 public:
     SettingsDlg(wxWindow *parent, Cache* cache);
-	virtual ~SettingsDlg() {}
+	~SettingsDlg() override {}
 
 protected:
-	void CreatePropPanel(wxSizer* sizer);
-	bool SetValues();
+	void CreatePropPanel(wxSizer* sizer) override;
+	bool SetValues() override;
   
 private:
 	Cache* m_cache;

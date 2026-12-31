@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DVD.h
-// Purpose:     The class to store a DVD Structure (Titles/Menus)
-// Author:      Alex Thuering
-// Created:     29.01.2003
-// RCS-ID:      $Id: DVD.h,v 1.89 2016/03/12 17:48:16 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DVD_H
 #define DVD_H

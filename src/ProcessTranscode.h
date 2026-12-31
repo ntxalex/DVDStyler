@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessTranscode.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessTranscode.h,v 1.6 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_TRANSCODE_H
 #define DS_PROCESS_TRANSCODE_H
@@ -31,7 +25,7 @@ protected:
 	/** Calculate replay gain values */
 	bool CalculateReplayGain(const wxString& fileName, int audioStreamIdx, Stream* stream);
 	/** Executes given command */
-	bool Exec(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString);
+	bool Exec(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString) override;
 
 private:
 	/** Returns audio extenstion */

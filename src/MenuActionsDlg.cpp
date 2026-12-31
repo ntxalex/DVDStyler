@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuActionsDlg.cpp
-// Author:      Alex Thuering
-// Created:     13.01.2012
-// RCS-ID:      $Id: MenuActionsDlg.cpp,v 1.6 2016/01/06 21:10:04 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "MenuActionsDlg.h"
 #include "MenuPropDlg.h"
 #include "Utils.h"

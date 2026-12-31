@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DVDPropDlg.cpp
-// Purpose:     DVD properties dialog
-// Author:      Alex Thuering
-// Created:     7.03.2005
-// RCS-ID:      $Id: DVDPropDlg.cpp,v 1.39 2016/03/12 17:48:16 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "DVDPropDlg.h"
 #include "Config.h"

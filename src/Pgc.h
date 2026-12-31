@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Pgc.h
-// Purpose:     The class to store a PGC
-// Author:      Alex Thuering
-// Created:	    29.01.2003
-// RCS-ID:      $Id: Pgc.h,v 1.24 2015/09/19 17:20:01 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef PGC_H
 #define PGC_H

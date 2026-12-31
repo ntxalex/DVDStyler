@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        mediaenc.cpp
-// Purpose:     Media Encoder Interface
-// Author:      Alex Thuering
-// Created:     2.05.2010
-// RCS-ID:      $Id: mediaenc.cpp,v 1.6 2016/12/17 17:27:38 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "mediaenc.h"
 

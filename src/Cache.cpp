@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Cache.cpp
-// Purpose:     Manage cache of transcoded files
-// Author:      Alex Thuering
-// Created:     29.08.2008
-// RCS-ID:      $Id: Cache.cpp,v 1.27 2016/12/29 12:32:41 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Cache.h"
 #include "Config.h"

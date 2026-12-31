@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MPEG.cpp
-// Purpose:     MPEG utils
-// Author:      Alex Thuering
-// Created:	04.04.2003
-// RCS-ID:      $Id: MPEG.cpp,v 1.6 2012/06/24 23:00:09 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "MPEG.h"
 #include <wx/wfstream.h>

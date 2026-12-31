@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessCleanTemp.h
-// Author:      Alex Thuering
-// Created:     4.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessCleanTemp.h,v 1.2 2014/10/20 06:08:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_CLEAN_TEMP_H
 #define DS_PROCESS_CLEAN_TEMP_H
@@ -21,13 +15,13 @@ public:
 	ProcessCleanTemp(ProgressDlg* progressDlg, const wxString& tmpDir, const wxString& dvdTmpDir, const wxString& dvdOutDir);
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+	bool IsNeedExecute() override;
     
     /** Returns true, if gauge need be updated */
-    bool IsUpdateGauge();
+    bool IsUpdateGauge() override;
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
 	
 	/** Removes given temporary directory and all temporary files in it */
 	bool DeleteTempFiles(bool delOutDir);

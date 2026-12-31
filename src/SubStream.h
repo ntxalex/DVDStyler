@@ -1,16 +1,10 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SubPicture.h
-// Author:      Alex Thuering
-// Created:	    24.02.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef SUB_STREAM_H
 #define SUB_STREAM_H
 
 #include "DVDAction.h"
-#include <vector>
 
 using namespace std;
 
@@ -34,7 +28,7 @@ public:
 	/** Default constructor */
 	SubStream(): m_mode(ssmNORMAL), m_content(sscNORMAL) {}
 	/** Constructor */
-	SubStream(wxString id, SubStreamMode mode): m_id(id), m_mode(mode), m_content(sscNORMAL) {}
+	SubStream(const wxString &id, const SubStreamMode mode): m_id(id), m_mode(mode), m_content(sscNORMAL) {}
 	
 	/** Sets id */
 	void SetId(wxString id) { m_id = id; }
@@ -42,14 +36,14 @@ public:
 	wxString GetId() { return m_id; }
 	
 	/** Sets mode */
-	void SetMode(SubStreamMode mode) { m_mode = mode; }
+	void SetMode(const SubStreamMode mode) { m_mode = mode; }
 	/** Returns mode */
-	SubStreamMode GetMode() { return m_mode; }
+	SubStreamMode GetMode() const { return m_mode; }
 	
 	/** Sets content type */
-	void SetContent(SubStreamContent content) { m_content = content; }
+	void SetContent(const SubStreamContent content) { m_content = content; }
 	/** Returns content type */
-	SubStreamContent GetContent() { return m_content; }
+	SubStreamContent GetContent() const { return m_content; }
 	
 	wxSvgXmlNode* GetXML(DVDFileType type);
 	bool PutXML(wxSvgXmlNode* node);

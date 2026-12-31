@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessTranscode.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessTranscode.cpp,v 1.15 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessTranscode.h"
 #include "ProcessExecute.h"
@@ -243,9 +237,9 @@ bool ProcessTranscode::Transcode(Vob* vob, AspectRatio aspect, int videoBitrate,
 			}
 			// remove temp files
 			if (s_config.GetRemoveTempFiles()) {
-				DeleteFile(videoFile);
+				RemoveFile(videoFile);
 				for (unsigned int audioIdx = 0; audioIdx < audioFiles.size(); audioIdx++)
-					DeleteFile(audioFiles[audioIdx]);
+					RemoveFile(audioFiles[audioIdx]);
 			}
 		}
 	}

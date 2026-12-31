@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Thumbnails.h
-// Purpose:     wxThumbnails class
-// Author:      Alex Thuering
-// Created:	    2.02.2003
-// RCS-ID:      $Id: Thumbnails.h,v 1.20 2014/01/08 19:36:02 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WXVILLALIB_THUMBNAILS_H
 #define WXVILLALIB_THUMBNAILS_H

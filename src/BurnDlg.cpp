@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:		BurnDlg.cpp
-// Purpose:		Burn dialog
-// Author:		Alex Thuering
-// Created:		23.03.2003
-// RCS-ID:		$Id: BurnDlg.cpp,v 1.57 2016/12/11 10:34:21 ntalex Exp $
-// Copyright:	(c) Alex Thuering
-// Licence:		GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "BurnDlg.h"
 #include "Cache.h"

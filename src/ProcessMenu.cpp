@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessMenu.cpp
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessMenu.cpp,v 1.11 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessMenu.h"
 #include "DVD.h"
@@ -16,7 +10,6 @@
 #include <wxSVG/SVGDocument.h>
 #include <wxSVG/SVGImageElement.h>
 #include <wxSVG/mediadec_ffmpeg.h>
-#undef DeleteFile
 
 #define WARNING_MPLEX_MSG wxT("Warning: using of mplex (mjpegs-tool) for generation of menus with audio is disabled. This can produce not compliant DVD.")
 
@@ -212,7 +205,7 @@ bool ProcessMenu::GenerateMenu(Menu* menu, WidescreenType widescreenType, const 
 				}
 				AVConvExecute exec(progressDlg, -1);
 				if (!exec.Execute(transcoder.GetCmd())) {
-					DeleteFile(audioFileTmp);
+					RemoveFile(audioFileTmp);
 					progressDlg->Failed(_("Error transcoding of ") + menu->GetBackground());
 					return false;
 				}
@@ -238,8 +231,8 @@ bool ProcessMenu::GenerateMenu(Menu* menu, WidescreenType widescreenType, const 
 					s_config.GetUseMplexForMenus()))
 				return false;
 			if (s_config.GetRemoveTempFiles()) {
-				DeleteFile(m2vFile);
-				DeleteFile(audioFileTmp);
+				RemoveFile(m2vFile);
+				RemoveFile(audioFileTmp);
 			}
 		}
 	} else { // menu with still image
@@ -314,8 +307,8 @@ bool ProcessMenu::GenerateMenu(Menu* menu, WidescreenType widescreenType, const 
 					s_config.GetUseMplexForMenus()))
 				return false;
 			if (s_config.GetRemoveTempFiles()) {
-				DeleteFile(m2vFile);
-				DeleteFile(audioFileTmp);
+				RemoveFile(m2vFile);
+				RemoveFile(audioFileTmp);
 			}
 		}
 	}
@@ -358,11 +351,11 @@ bool ProcessMenu::GenerateMenu(Menu* menu, WidescreenType widescreenType, const 
 		}
 		if (s_config.GetRemoveTempFiles() || stIdx + 1 < stCount) {
 			if ((!videoMenu || mpegFile != menu->GetBackground()))
-				DeleteFile(mpegFile);
-			DeleteFile(btFile);
-			DeleteFile(hlFile);
-			DeleteFile(selFile);
-			DeleteFile(spuFile);
+				RemoveFile(mpegFile);
+			RemoveFile(btFile);
+			RemoveFile(hlFile);
+			RemoveFile(selFile);
+			RemoveFile(spuFile);
 		}
 	}
 	

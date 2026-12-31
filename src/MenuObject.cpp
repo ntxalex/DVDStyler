@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuObject.cpp
-// Purpose:     The class to store a DVD Menu Object
-// Author:      Alex Thuering
-// Created:     04.11.2006
-// RCS-ID:      $Id: MenuObject.cpp,v 1.64 2016/06/20 10:41:04 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "DVD.h"
 #include "Menu.h"

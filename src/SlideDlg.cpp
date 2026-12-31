@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SlideDlg.cpp
-// Purpose:     Slide properties dialog
-// Author:      Alex Thuering
-// Created:     23.12.2013
-// RCS-ID:      $Id: SlideDlg.cpp,v 1.2 2014/01/01 19:47:06 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "SlideDlg.h"
 #include "../wxVillaLib/utils.h"
 #include <wx/file.h>

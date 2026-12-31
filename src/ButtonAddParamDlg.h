@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ButtonAddParamDlg.h
-// Purpose:     Dialog to add new parameter to button
-// Author:      Alex Thuering
-// Created:     11.10.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef BUTTONADDPARAMDLG_H
 #define BUTTONADDPARAMDLG_H
@@ -29,7 +23,7 @@ using namespace std;
 class ButtonAddParamDlg: public wxDialog {
 public:
 	ButtonAddParamDlg(wxWindow* parent, wxSVGSVGElement* rootElem, wxNodeList nodeList, vector<wxString> elements);
-	virtual ~ButtonAddParamDlg();
+	~ButtonAddParamDlg() override;
 	//(*Declarations(ButtonAddParamDlg)
 	wxListBox* m_elementsListBox;
 	wxRadioButton* m_fillRadio;

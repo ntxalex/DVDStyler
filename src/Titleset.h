@@ -1,10 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Titleset.h
-// Author:      Alex Thuering
-// Created:	    29.01.2003
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef TITLESET_H
 #define TITLESET_H
@@ -19,10 +14,10 @@ public:
 	Video(): m_format(vfCOPY), m_aspect(arAUTO), m_widescreen(wtNOPANSCAN) {}
 
 	void SetFormat(VideoFormat value) { m_format = value; }
-	VideoFormat GetFormat() { return m_format; }
+	VideoFormat GetFormat() const { return m_format; }
 	
 	void SetAspect(AspectRatio value) { m_aspect = value; }
-	AspectRatio GetAspect() { return m_aspect; }
+	AspectRatio GetAspect() const { return m_aspect; }
 	wxArrayString GetAspectStrings(wxString def = wxT(""));
 	
 	void SetResolution(wxString value) { m_resolution = value; }
@@ -32,7 +27,7 @@ public:
 	wxString GetCaption() { return m_caption; }
 	
 	void SetWidescreen(WidescreenType value) { m_widescreen = value; }
-	WidescreenType GetWidescreen() { return m_widescreen; }
+	WidescreenType GetWidescreen() const { return m_widescreen; }
 	wxArrayString GetWidescreenStrings(wxString def = wxT(""));
 	
 	wxSvgXmlNode* GetXML(DVDFileType type, bool menu);
@@ -54,14 +49,14 @@ public:
 	/** Constructor */
 	SubPicture() { }
 	/** Constructor */
-	SubPicture(wxString langCode): m_langCode(langCode) { }
+	SubPicture(const wxString &langCode): m_langCode(langCode) { }
 	/** Destructor */
 	~SubPicture();
 	
 	/** Returns language code */
 	wxString GetLangCode() { return m_langCode; }
 	/** Sets language code */
-	void SetLangCode(wxString value) { m_langCode = value; }
+	void SetLangCode(const wxString &value) { m_langCode = value; }
 	
 	/** Returns list of subpicture streams */
 	vector<SubStream*>& GetStreams() { return m_streams; }
@@ -133,7 +128,7 @@ public:
 	Menus& GetMenus() { return m_menus; }
 	Titles& GetTitles() { return m_titles; }
 	
-	inline bool IsEmpty() { return GetMenus().Count() == 0 && GetTitles().Count() == 0; }
+	bool IsEmpty() { return GetMenus().Count() == 0 && GetTitles().Count() == 0; }
 	
 	wxSvgXmlNode* GetXML(DVDFileType type, DVD* dvd, int nextTitleset = -1);
 	bool PutXML(wxSvgXmlNode* node, DVD* dvd, int tsi, wxProgressDialog* progressDlg);
@@ -148,7 +143,7 @@ public:
 	/** Returns the fpc (First Program Chain) commands */
     wxString GetFpc() { return m_fpc; }
     /** Sets the FPC (First Program Chain) commands */
-    void SetFpc(wxString fpc) { m_fpc = fpc; }
+    void SetFpc(const wxString &fpc) { m_fpc = fpc; }
 	
     wxSvgXmlNode* GetXML(DVDFileType type, DVD* dvd);
 	bool PutXML(wxSvgXmlNode* node, DVD* dvd, wxProgressDialog* progressDlg);

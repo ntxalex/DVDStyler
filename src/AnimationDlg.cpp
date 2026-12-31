@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        AnimationDlg.cpp
-// Author:      Alex Thuering
-// Created:     08.01.2016
-// RCS-ID:      $Id: AnimationDlg.cpp,v 1.5 2016/08/09 21:19:47 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "AnimationDlg.h"
 #include "Utils.h"
 #include "MenuObject.h"
@@ -58,19 +52,19 @@ public:
 		}
 	}
 
-	int GetNumberRows() {
+	int GetNumberRows() override {
 		return m_animations.size();
 	}
 
-	int GetNumberCols() {
+	int GetNumberCols() override {
 		return 4;
 	}
 
-	bool IsEmptyCell(int row, int col) {
+	bool IsEmptyCell(const int row, const int col) override {
 		return false;
 	}
 	
-	wxString GetValue(int row, int col) {
+	wxString GetValue(const int row, const int col) override {
 		wxSVGAnimateElement* anim = m_animations[row];
 		switch (col) {
 		case 0:
@@ -93,13 +87,13 @@ public:
 		return wxT("");
 	}
 	
-	void SetValue(int row, int col, const wxString& value) {
+	void SetValue(const int row, const int col, const wxString& value) override {
 		wxSVGAnimateElement* anim = m_animations[row];
 		double dval;
 		switch (col) {
 		case 0:
 			if (paramLabels.Index(value) >= 0) {
-				int idx = paramLabels.Index(value);
+				const int idx = paramLabels.Index(value);
 				anim->SetHref(paramElements[idx].length() ? wxT("#") + paramElements[idx] : paramElements[idx]);
 				anim->SetAttributeName(paramAttributes[idx]);
 			}
@@ -131,7 +125,7 @@ public:
 		}
 	}
 
-	bool AppendRows(size_t numRows = 1) {
+	bool AppendRows(const size_t numRows = 1) override {
 		m_animations.push_back(new wxSVGAnimateElement);
 		if (GetView()) {
 			wxGridTableMessage msg(this, wxGRIDTABLE_NOTIFY_ROWS_APPENDED, numRows);
@@ -140,20 +134,20 @@ public:
 		return true;
 	}
 
-	bool DeleteRows(size_t pos = 0, size_t numRows = 1) {
+	bool DeleteRows(const size_t pos = 0, const size_t numRows = 1) override {
 		m_animations.erase(m_animations.begin() + pos);
 		if (GetView()) {
-			wxGridTableMessage msg(this, wxGRIDTABLE_NOTIFY_ROWS_DELETED, pos, 1);
+			const wxGridTableMessage msg(this, wxGRIDTABLE_NOTIFY_ROWS_DELETED, pos, 1);
 			GetView()->ProcessTableMessage(msg);
 		}
 		return true;
 	}
 
-	wxString GetRowLabelValue(int row) {
+	wxString GetRowLabelValue(int row) override {
 		return wxT("");
 	}
 
-	wxString GetColLabelValue(int col) {
+	wxString GetColLabelValue(const int col) override {
 		wxString colLabels[] = { _("Attribute"), _("Values (separated by semicolon)"), _("Begin"), _("Duration (sec)")};
 		return colLabels[col];
 	}
@@ -167,7 +161,7 @@ public:
 		return -1;
 	}
 	
-	wxString GetParamLabel(wxString element, wxString attribute) {
+	wxString GetParamLabel(const wxString &element, const wxString &attribute) {
 		int idx = FindParam(element, attribute);
 		return idx >= 0 ? paramLabels[idx] : wxT("");
 	}

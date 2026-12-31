@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VideoPropDlg.h
-// Purpose:     The video properties dialog
-// Author:      Alex Thuering
-// Created:     09.09.2010
-// RCS-ID:      $Id: VideoPropDlg.h,v 1.13 2014/09/27 06:00:25 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #ifndef VIDEO_PROP_DLG_H
 #define VIDEO_PROP_DLG_H
 
@@ -31,10 +24,10 @@ class VideoPropDlg: public wxDialog {
 public:
 	/** Constructor */
 	VideoPropDlg(wxWindow* parent, DVD* dvd, Vob* vob, Stream* stream, AspectRatio aspectRatio);
-	virtual ~VideoPropDlg();
+	~VideoPropDlg() override;
 
     /** Displays dialog */
-	virtual int ShowModal();
+	int ShowModal() override;
 
 	/** Returns selected video format */
     VideoFormat GetVideoFormat();

@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessFormatDvd.cpp
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessFormatDvd.cpp,v 1.4 2015/11/29 17:29:29 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessFormatDvd.h"
 #include "BurnDlg.h"

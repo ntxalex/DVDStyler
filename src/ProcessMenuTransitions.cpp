@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessMenuTransitions.h
-// Author:      Alex Thuering
-// Created:     27.09.2014
-// RCS-ID:      $Id: ProcessMenuTransitions.cpp,v 1.5 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessMenuTransitions.h"
 #include "mediaenc_ffmpeg.h"

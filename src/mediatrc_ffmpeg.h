@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        mediatrc_ffmpeg.h
-// Purpose:     FFMPEG Media Transcoder
-// Author:      Alex Thuering
-// Created:     26.04.2008
-// RCS-ID:      $Id: mediatrc_ffmpeg.h,v 1.43 2016/06/04 22:04:07 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WX_FFMPEG_MEDIA_TRANSCODER_H
 #define WX_FFMPEG_MEDIA_TRANSCODER_H

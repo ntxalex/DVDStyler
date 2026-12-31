@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Cell.h
-// Purpose:     The class to store a DVD cell data
-// Author:      Alex Thuering
-// Created:	    29.01.2003
-// RCS-ID:      $Id: Cell.h,v 1.3 2016/03/03 16:23:22 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef CELL_H
 #define CELL_H

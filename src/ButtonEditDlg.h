@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ButtonEditDlg.cpp
-// Purpose:     Dialog to create new button from SVG file
-// Author:      Alex Thuering
-// Created:     5.03.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef BUTTONEDITDLG_H
 #define BUTTONEDITDLG_H
@@ -29,7 +23,7 @@
 class ButtonEditDlg: public wxDialog {
 public:
 	ButtonEditDlg(wxWindow* parent,wxWindowID id=wxID_ANY,const wxPoint& pos=wxDefaultPosition,const wxSize& size=wxDefaultSize);
-	virtual ~ButtonEditDlg();
+	~ButtonEditDlg() override;
 	
 	bool LoadSVG(const wxString& filename);
 	bool LoadButton(const wxString& filename);

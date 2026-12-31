@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MainWin.h
-// Purpose:     Main window
-// Author:      Alex Thuering
-// Created:	10.10.2003
-// RCS-ID:      $Id: MainWin.h,v 1.52 2017/11/25 14:39:34 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MAINWIN_H
 #define MAINWIN_H
@@ -66,7 +59,7 @@ public:
     /** Constructor */
     MainWin();
     /** Destructor */
-	~MainWin();
+	~MainWin() override;
 	/** Creates new project */
 	void NewDVD(wxString templateFile, wxString discTitle, wxString discLabel,
 			DvdResolution dvdResolution, DiscCapacity capacity, int videoBitrate,
@@ -79,7 +72,7 @@ public:
 	/** Saves a project file */
 	bool Save(wxString fname = wxEmptyString);
     /** Adds a title to dvd */
-	void AddTitle(wxString filename) { m_titlesetManager->AddVideo(filename); }
+	void AddTitle(const wxString &filename) { m_titlesetManager->AddVideo(filename); }
 	/** Starts a burn process */
     void Burn(bool start_close);
     /** Returns the file history */
