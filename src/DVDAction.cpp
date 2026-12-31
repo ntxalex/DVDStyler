@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DVDAction.h
-// Purpose:     Stores a DVD Action
-// Author:      Alex Thuering
-// Created:     03.09.2009
-// RCS-ID:      $Id: DVDAction.cpp,v 1.34 2016/05/08 17:06:16 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "DVDAction.h"
 #include "DVD.h"
@@ -15,9 +8,7 @@
 #include <wx/sstream.h>
 #include <wx/regex.h>
 
-extern "C" {
 #include "dvdvm.h"
-}
 
 /* entry menu types */
 const wxString s_entriesArr[6] = {wxT("title"), wxT("root"), wxT("subtitle"), wxT("audio"), wxT("angle"), wxT("ptt")};
