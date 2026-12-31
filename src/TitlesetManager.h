@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TitlesetManager.h
-// Purpose:     Titleset Manager
-// Author:      Alex Thuering
-// Created:	27.01.2003
-// RCS-ID:      $Id: TitlesetManager.h,v 1.26 2016/05/01 12:45:18 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef TITLE_THUMBNAILS_H
 #define TITLE_THUMBNAILS_H
@@ -18,11 +11,11 @@ class wxProgressDialog;
 class TitlesetManager: public wxThumbnails {
   public:
     TitlesetManager(wxWindow* parent, int id);
-    ~TitlesetManager();
+    ~TitlesetManager() override;
 	
 	void SetDVD(DVD* dvd);
-	inline DVD* GetDVD() { return m_dvd; }
-	inline int GetSelectedMenu() { return m_selectedMenu; }
+	DVD* GetDVD() { return m_dvd; }
+	int GetSelectedMenu() const { return m_selectedMenu; }
 	int GetPointedId() { return GetItem(GetPointed())->GetId(); }
 	int GetSelectedId() { return GetItem(GetSelected())->GetId(); }
 	int GetSelectedMenuId() { return GetSelectedMenu() >= 0 ? GetItem(GetSelectedMenu())->GetId() : -1; }

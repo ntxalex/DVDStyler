@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ButtonEditDlg.cpp
-// Purpose:     Dialog to create new button from SVG file
-// Author:      Alex Thuering
-// Created:     5.03.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ButtonEditDlg.h"
 #include "MenuObject.h"

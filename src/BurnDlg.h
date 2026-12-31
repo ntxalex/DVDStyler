@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:		BurnDlg.h
-// Purpose:		Burn dialog
-// Author:		Alex Thuering
-// Created:		23.03.2003
-// RCS-ID:		$Id: BurnDlg.h,v 1.21 2016/12/11 10:34:21 ntalex Exp $
-// Copyright:	(c) Alex Thuering
-// Licence:		GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef BURNDLG_H
 #define BURNDLG_H
@@ -34,17 +27,17 @@ class BurnDlg: public wxDialog {
 public:
 	/** Constructor */
 	BurnDlg(wxWindow* parent, DVD* dvd, Cache* cache);
-	virtual ~BurnDlg();
+	~BurnDlg() override;
 	
-    wxString GetTempDir() { return m_tempDirText->GetValue(); }
-    wxString GetOutputDir() { return m_outputDirText->GetValue(); }
-	bool DoPreview() { return m_previewCheck->GetValue(); }
-	bool DoGenerate() { return m_generateRadioBt->GetValue(); }
-	bool DoCreateIso() { return m_isoRadioBt->GetValue(); }
-	wxString GetIsoFile() { return m_isoText->GetValue(); }
-	bool DoAddECC() { return m_addECCCheck->GetValue(); }
-	bool DoBurn() { return m_burnRadioBt->GetValue(); }
-	bool DoFormat() { return m_formatCheck->GetValue(); }
+    wxString GetTempDir() const { return m_tempDirText->GetValue(); }
+    wxString GetOutputDir() const { return m_outputDirText->GetValue(); }
+	bool DoPreview() const { return m_previewCheck->GetValue(); }
+	bool DoGenerate() const { return m_generateRadioBt->GetValue(); }
+	bool DoCreateIso() const { return m_isoRadioBt->GetValue(); }
+	wxString GetIsoFile() const { return m_isoText->GetValue(); }
+	bool DoAddECC() const { return m_addECCCheck->GetValue(); }
+	bool DoBurn() const { return m_burnRadioBt->GetValue(); }
+	bool DoFormat() const { return m_formatCheck->GetValue(); }
 	wxString GetDevice();
 	int GetSpeed();
 

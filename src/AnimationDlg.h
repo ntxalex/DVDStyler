@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        AnimationDlg.h
-// Author:      Alex Thuering
-// Created:     08.01.2016
-// RCS-ID:      $Id: AnimationDlg.h,v 1.2 2016/05/16 21:15:48 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef ANIMATIONDLG_H
 #define ANIMATIONDLG_H
@@ -27,7 +21,7 @@ class MenuObject;
 class AnimationDlg: public wxDialog {
 public:
 	AnimationDlg(wxWindow* parent, MenuObject* menuObject);
-	virtual ~AnimationDlg();
+	~AnimationDlg() override;
 
 private:
 	MenuObject* m_object;

@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuActionsDlg.h
-// Author:      Alex Thuering
-// Created:     13.01.2012
-// RCS-ID:      $Id: MenuActionsDlg.h,v 1.4 2016/01/06 21:10:04 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #ifndef MENUACTIONSDLG_H
 #define MENUACTIONSDLG_H
 
@@ -27,7 +21,7 @@ class MenuActionsDlg: public wxDialog {
 public:
 	/** Constructor */
 	MenuActionsDlg(MenuPropDlg* parent, DVD* dvd, int tsi, int pgci, vector<DVDAction*> actions);
-	virtual ~MenuActionsDlg();
+	~MenuActionsDlg() override;
 	
 	vector<DVDAction*>& GetActions() { return m_actions; }
 

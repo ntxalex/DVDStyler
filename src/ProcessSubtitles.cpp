@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessSubtitles.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessSubtitles.cpp,v 1.4 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessSubtitles.h"
 #include "DVD.h"
@@ -130,8 +124,8 @@ bool ProcessSubtitles::MultiplexSubtitles(const wxString& vobFile, TextSub* text
 	}
 	if (s_config.GetRemoveTempFiles()) {
 		if (vobFile == resultFile + _T(".old"))
-			DeleteFile(vobFile);
-		DeleteFile(spuFile);
+			RemoveFile(vobFile);
+		RemoveFile(spuFile);
 	}
 
 	wxYield();

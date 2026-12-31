@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        PropDlg.cpp
-// Purpose:     Properties dialog (base class for all properties dialogs)
-// Author:      Alex Thuering
-// Created:     18.11.2003
-// RCS-ID:      $Id: PropDlg.cpp,v 1.53 2016/08/12 16:17:20 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "PropDlg.h"
 #include "utils.h"

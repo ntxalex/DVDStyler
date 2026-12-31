@@ -1,12 +1,7 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        About.h
-// Purpose:     About dialog
-// Author:      Alex Thuering
-// Created:     6.11.2003
-// RCS-ID:      $Id: About.h,v 1.29 2015/09/22 19:24:53 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
+#ifndef ABOUT_H
+#define ABOUT_H
 
 #include <wx/wx.h>
 #include <wx/html/htmlwin.h>
@@ -26,3 +21,4 @@ private:
 	void OnLinkClicked(wxHtmlLinkEvent& event);
 	DECLARE_EVENT_TABLE()
 };
+#endif // ABOUT_H

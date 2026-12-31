@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MessageDlg.h
-// Purpose:     Message dialog with "Don't show again" checkbox
-// Author:      Alex Thuering
-// Created:     26.03.2009
-// RCS-ID:      $Id: MessageDlg.cpp,v 1.3 2013/10/25 21:19:16 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef MESSAGE_DLG_H
 #define MESSAGE_DLG_H

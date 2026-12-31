@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        About.cpp
-// Purpose:     About dialog
-// Author:      Alex Thuering
-// Created:     6.11.2003
-// RCS-ID:      $Id: About.cpp,v 1.84 2016/05/08 17:06:49 ntalex Exp $
-// Copyright:  (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "About.h"
 #include "Authors.h"

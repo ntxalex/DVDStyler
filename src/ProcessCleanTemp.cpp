@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessCleanTemp.cpp
-// Author:      Alex Thuering
-// Created:     4.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessCleanTemp.cpp,v 1.3 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessCleanTemp.h"
 #include "ProcessIsoImage.h"
@@ -61,7 +55,7 @@ bool ProcessCleanTemp::DeleteDir(wxString dir) {
 	if (d.IsOpened()) {
 		wxString fname;
 		while (d.GetFirst(&fname, wxEmptyString, wxDIR_FILES | wxDIR_HIDDEN))
-			if (!DeleteFile(dir + fname))
+			if (!RemoveFile(dir + fname))
 				return false;
 		d.Close();
 		wxLogNull log;
@@ -88,7 +82,7 @@ bool ProcessCleanTemp::DeleteTempFiles(bool deleteOutDir) {
 			return false;
 		}
 	}
-	if (wxFileExists(tmpDir + TMP_ISO) && !DeleteFile(tmpDir + TMP_ISO))
+	if (wxFileExists(tmpDir + TMP_ISO) && !RemoveFile(tmpDir + TMP_ISO))
 		return false;
 	return true;
 }

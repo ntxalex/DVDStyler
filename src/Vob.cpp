@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Vob.cpp
-// Purpose:     The class to store a VOB data
-// Author:      Alex Thuering
-// Created:     29.01.2003
-// RCS-ID:      $Id: Vob.cpp,v 1.15 2016/12/17 17:27:38 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Vob.h"
 #include "Menu.h"

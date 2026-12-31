@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        dvdstyler.cpp
-// Purpose:     DVD Authoring Application
-// Author:      Alex Thuering
-// Created:	10.10.2003
-// RCS-ID:      $Id: dvdstyler.cpp,v 1.72 2016/08/21 15:52:01 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "WelcomeDlg.h"
 #include "TemplateDlg.h"

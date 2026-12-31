@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Cell.cpp
-// Purpose:     The class to store a DVD cell data
-// Author:      Alex Thuering
-// Created:     29.01.2003
-// RCS-ID:      $Id: Cell.cpp,v 1.3 2015/09/25 13:36:50 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Cell.h"
 #include "Utils.h"

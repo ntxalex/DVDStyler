@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Utils.h
-// Purpose:     System utilities
-// Author:      Alex Thuering
-// Created:		05.10.2015
-// RCS-ID:      $Id: SysUtils.h,v 1.1 2015/11/29 17:27:05 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef SYS_UTILS_H
 #define SYS_UTILS_H

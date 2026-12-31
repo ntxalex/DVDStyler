@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Vob.h
-// Purpose:     The class to store a VOB data
-// Author:      Alex Thuering
-// Created:	    29.01.2003
-// RCS-ID:      $Id: Vob.h,v 1.7 2016/12/15 20:46:17 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef VOB_H
 #define VOB_H

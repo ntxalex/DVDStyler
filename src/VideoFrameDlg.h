@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VideoFrameDlg.h
-// Purpose:     The video frame dialog
-// Author:      Alex Thuering
-// Created:     23.12.2011
-// RCS-ID:      $Id: VideoFrameDlg.h,v 1.6 2013/06/30 13:24:47 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef VIDEOFRAME_DLG_H
 #define VIDEOFRAME_DLG_H
@@ -26,9 +19,9 @@
 class VideoFrameDlg: public wxDialog {
 public:
 	VideoFrameDlg(wxWindow* parent, wxString fileName, bool custom, long defaultPos, long pos, int duration);
-	virtual ~VideoFrameDlg();
-	long GetPos() { return m_pos; }
-	int GetDuration() { return m_durationCtrl->GetValue(); }
+	~VideoFrameDlg() override;
+	long GetPos() const { return m_pos; }
+	int GetDuration() const { return m_durationCtrl->GetValue(); }
 
 private:
 	//(*Declarations(VideoFrameDlg)

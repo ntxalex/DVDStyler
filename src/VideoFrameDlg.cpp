@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VideoFrameDlg.cpp
-// Purpose:     The video frame dialog
-// Author:      Alex Thuering
-// Created:     23.12.2011
-// RCS-ID:      $Id: VideoFrameDlg.cpp,v 1.7 2013/06/30 13:24:47 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "VideoFrameDlg.h"
 

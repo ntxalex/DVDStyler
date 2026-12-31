@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SubtitlePropDlg.h
-// Purpose:     The subtitle properties dialog
-// Author:      Alex Thuering
-// Created:     24.02.2010
-// RCS-ID:      $Id: SubtitlePropDlg.h,v 1.10 2016/04/19 23:09:52 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef SUBTITLEPROPDLG_H
 #define SUBTITLEPROPDLG_H
@@ -32,10 +25,10 @@ class SubtitlePropDlg: public wxDialog {
 public:
     /** Constructor */
 	SubtitlePropDlg(wxWindow* parent,TextSub* textsub, const wxString& langCode);
-	virtual ~SubtitlePropDlg();
+    ~SubtitlePropDlg() override;
 
     /** Displays dialog */
-    virtual int ShowModal();
+    int ShowModal() override;
 
     /** Returns selected language code */
     wxString GetLangCode();

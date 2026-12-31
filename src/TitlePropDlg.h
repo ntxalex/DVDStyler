@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TitlePropDlg.h
-// Purpose:     DVD title properties dialog
-// Author:      Alex Thuering
-// Created:     31.01.2004
-// RCS-ID:      $Id: TitlePropDlg.h,v 1.23 2016/03/03 16:23:22 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef TITLE_PROP_DLG_H
 #define TITLE_PROP_DLG_H
@@ -20,7 +13,7 @@
 class TitlePropDlg: public wxPropDlg {
 public:
 	TitlePropDlg(wxWindow *parent, DVD* dvd, int tsi, int pgci, int vobi);
-	virtual ~TitlePropDlg();
+	~TitlePropDlg() override;
 
 	/** Returns list of commands for choice */
 	static wxArrayString GetCommandList(DVD* dvd, int tsi);

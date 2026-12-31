@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VerticalToolbar.h
-// Purpose:     wxVerticalToolbar class
-// Author:      Alex Thuering
-// Created:	11.03.2003
-// RCS-ID:      $Id: VerticalToolbar.h,v 1.2 2006/12/06 14:08:03 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WXVILLALIB_VERTICAL_TOOLBAR_H
 #define WXVILLALIB_VERTICAL_TOOLBAR_H

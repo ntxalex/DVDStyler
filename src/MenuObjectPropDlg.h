@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuObjectPropDlg.h
-// Purpose:     DVD menu button properties dialog
-// Author:      Alex Thuering
-// Created:	20.11.2003
-// RCS-ID:      $Id: MenuObjectPropDlg.h,v 1.27 2016/06/20 10:42:37 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef BUTTON_PROP_DLG_H
 #define BUTTON_PROP_DLG_H
@@ -19,8 +12,14 @@
 class MenuObjectPropDlg: public wxPropDlg {
 public:
 	MenuObjectPropDlg(wxWindow *parent, wxString id, bool multObjects, Menu *menu, DVD* dvd, int tsi, int pgci);
-	virtual ~MenuObjectPropDlg() {}
-	
+	~MenuObjectPropDlg() override {}
+
+protected:
+	void CreatePropPanel(wxSizer* sizer) override;
+	void CreateButtonPane(wxSizer* sizer, bool resetButton, bool dontShowCheckbox) override;
+	/** Populate values on the model */
+	bool SetValues() override;
+
 private:
 	wxString m_id;
 	bool m_multObjects;
@@ -29,15 +28,13 @@ private:
 	DVD* m_dvd;
 	int m_tsi; // tsi of menu
 	int m_pgci; // pgci of menu
-	void CreatePropPanel(wxSizer* sizer);
 	void CreateNavigationProp(wxSizer* sizer, NavigationButton navButton);
 	void CreateLook(wxBoxSizer* mainSizer);
 	void CreateLocAndSize(wxBoxSizer* mainSizer);
 	void CreateAspectCtrls(wxSizer* sizer, wxSVG_PRESERVEASPECTRATIO align, wxSVG_MEETORSLICE meetOrSlice);
 	void CreateImageCrtls(wxFlexGridSizer* grid, const wxString& title, MenuObjectParam* param);
 	void CreateShadowCtrls(wxFlexGridSizer* grid, const wxString& title, MenuObjectParam* param);
-	void CreateButtonPane(wxSizer* sizer, bool resetButton, bool dontShowCheckbox);
-	
+
 	wxChoice* m_targetChoice;
 	wxChoice* m_chapterChoice;
 	/** Returns titleset id of selected target */
@@ -86,9 +83,6 @@ private:
 	void OnKeepAspectRatio(wxCommandEvent& evt);
 	
 	void OnAnimationsBt(wxCommandEvent& event);
-	
-	/** Populate values on the model */
-	bool SetValues();
 	
 	DECLARE_EVENT_TABLE()
 };

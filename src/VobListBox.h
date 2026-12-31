@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VobListBox.h
-// Purpose:     The list box to display information about streams in given VOB
-// Author:      Alex Thuering
-// Created:     03.05.2009
-// RCS-ID:      $Id: VobListBox.h,v 1.15 2016/05/11 20:02:37 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef VOB_LIST_BOX_H
 #define VOB_LIST_BOX_H

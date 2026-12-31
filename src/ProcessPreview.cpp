@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessPreview.cpp
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessPreview.cpp,v 1.6 2016/08/21 13:36:55 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessPreview.h"
 #include "Config.h"

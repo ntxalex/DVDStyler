@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuCellsDlg.h
-// Purpose:     The menu cells dialog
-// Author:      Alex Thuering
-// Created:     10.01.2012
-// RCS-ID:      $Id: MenuCellsDlg.h,v 1.5 2016/01/06 21:10:04 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MENUCELLS_DLG_H
 #define MENUCELLS_DLG_H
@@ -26,7 +19,7 @@ class MenuCellsDlg: public wxDialog {
 public:
 	/** Costructor */
 	MenuCellsDlg(MenuPropDlg* parent, DVD* dvd, int tsi, int pgci, vector<Cell*>& cells);
-	virtual ~MenuCellsDlg();
+	~MenuCellsDlg() override;
 
 	vector<Cell*>& GetCells() { return m_cells; }
 	

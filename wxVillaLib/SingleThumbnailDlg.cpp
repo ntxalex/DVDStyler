@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SingleThumbnailDlg.cpp
-// Purpose:     Single thumbnail dialog
-// Author:      Alex Thuering
-// Created:     07.01.2014
-// RCS-ID:      $Id: SingleThumbnailDlg.cpp,v 1.2 2014/01/09 17:49:19 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "SingleThumbnailDlg.h"
 #include <wx/file.h>
 #include <wx/button.h>

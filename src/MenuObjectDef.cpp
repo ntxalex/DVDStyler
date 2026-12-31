@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuObjectDef.cpp
-// Purpose:     The class to store a DVD menu object definition
-// Author:      Alex Thuering
-// Created:     5.03.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "MenuObjectDef.h"
 #include <wxVillaLib/utils.h>

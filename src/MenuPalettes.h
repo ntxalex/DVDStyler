@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuPalettes.h
-// Purpose:     The class to create and store menu palettes 
-// Author:      Alex Thuering
-// Created:	04.11.2006
-// RCS-ID:      $Id: MenuPalettes.h,v 1.5 2014/02/25 11:08:27 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MENU_PALETTES_H
 #define MENU_PALETTES_H
@@ -25,7 +18,7 @@ private:
     
 public:
     Palette() { coloursCount = 0; m_hasTranspColour = false; }
-    virtual ~Palette() {}
+    ~Palette() override {}
     bool Create(IntHashSet& colours);    
     bool Apply(const unsigned char* pixel, unsigned char *dest, unsigned char *destAlpha) const;
 };

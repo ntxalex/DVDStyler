@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Pgc.cpp
-// Purpose:     The class to store a PGC
-// Author:      Alex Thuering
-// Created:     29.01.2003
-// RCS-ID:      $Id: Pgc.cpp,v 1.59 2015/09/25 13:36:50 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Pgc.h"
 #include "Menu.h"

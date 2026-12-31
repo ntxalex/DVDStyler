@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProgressDlg.h
-// Author:      Alex Thuering
-// Created:     14.08.2004
-// RCS-ID:      $Id: ProgressDlg.h,v 1.49 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef PROGRESSDLG_H
 #define PROGRESSDLG_H
@@ -40,7 +34,7 @@ public:
 	/** starts the generating of DVD */
 	bool Start(BurnDlg* burnDlg, DVD* dvd);
     /** Returns true, if process is canceled */
-	bool WasCanceled();
+	bool WasCanceled() override;
     /** Cancel the process */
 	void Cancel();
 	/** Sets failed status */

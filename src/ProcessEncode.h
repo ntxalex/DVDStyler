@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessEncode.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessEncode.h,v 1.3 2016/12/15 20:46:28 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_ENCODE_H
 #define DS_PROCESS_ENCODE_H
@@ -21,10 +15,10 @@ public:
 	ProcessEncode(ProgressDlg* progressDlg, DVD* dvd, Cache* cache, wxString dvdTmpDir);
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+    bool IsNeedExecute() override;
 
 private:
     DVD* dvd;

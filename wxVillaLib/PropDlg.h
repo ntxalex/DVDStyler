@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        PropDlg.h
-// Purpose:     Base class for property dialogs
-// Author:      Alex Thuering
-// Created:     18.11.2003
-// RCS-ID:      $Id: PropDlg.h,v 1.34 2016/05/16 21:09:33 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef PROP_DLG_H
 #define PROP_DLG_H

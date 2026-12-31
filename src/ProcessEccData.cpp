@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessEccData.cpp
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessEccData.cpp,v 1.2 2014/10/20 06:08:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessEccData.h"
 #include "ProcessExecute.h"

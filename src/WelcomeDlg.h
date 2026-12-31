@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        WelcomeDlg.h
-// Purpose:     Welcome dialog
-// Author:      Alex Thuering
-// Created:     23.03.2009
-// RCS-ID:      $Id: WelcomeDlg.h,v 1.1 2009/03/29 19:33:17 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WELCOME_DLG_H
 #define WELCOME_DLG_H
@@ -16,14 +9,14 @@
 class WelcomeDlg: public NewProjectDlg {
 public:
 	WelcomeDlg(wxWindow *parent);
-	virtual ~WelcomeDlg() {}
+	~WelcomeDlg() override {}
 	
 	bool IsNewProject();
 	wxString GetOpenFilename();
 	
 protected:
-	virtual void CreatePropPanel(wxSizer* sizer);
-	virtual bool SetValues();
+	void CreatePropPanel(wxSizer* sizer) override;
+	bool SetValues() override;
 	
 private:
 	wxRadioButton* m_newProjectBt;

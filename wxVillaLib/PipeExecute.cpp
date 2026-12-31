@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        PipeExecute.cpp
-// Purpose:     Pipe execute
-// Author:      Alex Thuering
-// Created:     23.08.2004
-// RCS-ID:      $Id: PipeExecute.cpp,v 1.12 2016/08/04 16:32:15 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "PipeExecute.h"
 #include "utils.h"

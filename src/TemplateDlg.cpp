@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TemplateDlg.cpp
-// Purpose:     Select DVD menu template dialog
-// Author:      Alex Thuering
-// Created:     20.10.2009
-// RCS-ID:      $Id: TemplateDlg.cpp,v 1.20 2016/06/05 12:21:33 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "TemplateDlg.h"
 #include "wxVillaLib/utils.h"

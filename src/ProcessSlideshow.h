@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessSlideshow.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessSlideshow.h,v 1.3 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_SLIDESHOW_H
 #define DS_PROCESS_SLIDESHOW_H
@@ -25,10 +19,10 @@ public:
 	ProcessSlideshow(ProgressDlg* progressDlg, DVD* dvd, wxString dvdTmpDir);
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+	bool IsNeedExecute() override;
 
 private:
     DVD* dvd;

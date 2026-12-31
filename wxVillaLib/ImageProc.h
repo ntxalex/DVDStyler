@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ImageProc.h
-// Purpose:     Image processing functions.
-// Author:      Alex Thuering
-// Created:	18.06.2003
-// RCS-ID:      $Id: ImageProc.h,v 1.4 2015/02/07 20:18:18 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WXVILLALIB_IMAGE_PROC_H
 #define WXVILLALIB_IMAGE_PROC_H

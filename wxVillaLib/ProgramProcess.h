@@ -1,10 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:      ProgramProcess.h
-// Author:    Alex Thuering
-// Created:   14.02.2013
-// Copyright: (c) Alex Thuering
-// Licence:   GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef PROGRAMPROCESS_H_
 #define PROGRAMPROCESS_H_

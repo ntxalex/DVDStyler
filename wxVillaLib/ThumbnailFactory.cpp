@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ThumbnailFactory.cpp
-// Purpose:     wxThumbnailFactory class
-// Author:      Alex Thuering
-// Created:		15.02.2003
-// RCS-ID:      $Id: ThumbnailFactory.cpp,v 1.39 2016/10/23 19:02:41 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ThumbnailFactory.h"
 #include "Thumbnails.h"

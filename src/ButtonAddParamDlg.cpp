@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ButtonAddParamDlg.h
-// Purpose:     Dialog to add new parameter to button
-// Author:      Alex Thuering
-// Created:     11.10.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ButtonAddParamDlg.h"
 #include <wx/button.h>

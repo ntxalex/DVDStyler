@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuPropDlg.cpp
-// Purpose:     DVD menu properties dialog
-// Author:      Alex Thuering
-// Created:     25.04.2004
-// RCS-ID:      $Id: MenuPropDlg.cpp,v 1.52 2017/01/02 10:46:47 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "MenuPropDlg.h"
 #include "TitlesetManager.h"
