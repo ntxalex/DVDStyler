@@ -39,10 +39,10 @@ EXTRA_DIST = dvdvml.l dvdvmy.y
 MAINTAINERCLEANFILES = dvdvml.c dvdvmy.c dvdvmy.h
 
 dvdvml.c: dvdvml.l
-	$(LEX) -s -B -Cem -o$@ -Pdvdvm $<
+	$(FLEX) -s -B -Cem -o$@ -Pdvdvm $<
 
 dvdvmy.c dvdvmy.h: dvdvmy.y
-	$(YACC) -o dvdvmy.c -d -p dvdvm $<
+	$(BISON) -o dvdvmy.c -d -p dvdvm $<
 
 dvdvml.o: dvdvmy.h
 

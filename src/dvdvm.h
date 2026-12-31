@@ -1,21 +1,31 @@
+#ifndef DVDVM_H
+#define DVDVM_H
+
 #include <stdlib.h>
 #include <string.h>
 
-#define YY_NO_INPUT
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-#ifdef YY_END_OF_BUFFER_CHAR
-#define dvdvm_buffer_state YY_BUFFER_STATE
-#else
-typedef void *dvdvm_buffer_state;
+void dvdvmerror(const char *s);
+int dvdvmparse(void);
+int dvdvmlex(void);
+extern void dvdvmlerror(const char *errorMesage, const char *dvdvmtext);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifndef FLEX_SCANNER
+struct yy_buffer_state;
+typedef struct yy_buffer_state *dvdvm_buffer_state;
+
+void dvdvm_delete_buffer(dvdvm_buffer_state b);
+dvdvm_buffer_state dvdvm_scan_string(const char *s);
 #endif
 
 extern bool allowallreg;
-
-extern void dvdvmerror(const char *s);
-extern int dvdvmlex(void);
-extern dvdvm_buffer_state dvdvm_scan_string(const char *s);
-extern void dvdvm_delete_buffer(dvdvm_buffer_state b);
-extern int dvdvmparse(void);
 
 struct vm_statement /* for building parse tree */
   {
@@ -134,3 +144,5 @@ static inline struct vm_statement *statement_setop
     v->param = statement_expression(v2, op, vp);
     return v;
   } /*statement_setop*/
+
+#endif // DVDVM_H

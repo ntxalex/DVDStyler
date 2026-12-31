@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DVDAction.h
-// Purpose:     Stores a DVD Action
-// Author:      Alex Thuering
-// Created:     03.09.2009
-// RCS-ID:      $Id: DVDAction.h,v 1.17 2014/04/06 10:24:39 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DVDACTION_H
 #define DVDACTION_H
@@ -22,37 +15,37 @@ public:
 	/** Constructor */
 	DVDAction(bool vmg = false, wxString id = wxT(""));
 	/** Sets if it's a vmgm menu */
-	inline void SetVmg(bool vmg) { m_vmg = vmg; }
+	void SetVmg(const bool vmg) { m_vmg = vmg; }
 	
 	wxString GetId() { return m_id; }
 	void SetId(const wxString& id) { m_id = id; }
 	wxString AsString(DVD* dvd, bool translate = false);
 	
-	inline bool IsCustom() { return m_custom.length()>0; }
-	inline wxString GetCustom() { return m_custom; }
+	bool IsCustom() { return m_custom.length()>0; }
+	wxString GetCustom() { return m_custom; }
 	void SetCustom(wxString action);
 	
-	inline int  GetTsi() { return m_tsi; }
-	inline void	SetTsi(int tsi) { m_tsi = tsi; }
-	inline int  GetPgci() { return m_pgci; }
-	inline void	SetPgci(int pgci) { m_pgci = pgci; }
-	inline bool IsMenu() { return m_menu; }
-	inline void	SetMenu(int menu) { m_menu = menu; }
-	inline wxString GetEntry() { return m_entry; }
-	inline void SetEntry(wxString entry) { m_entry = entry; }
-	inline int  GetChapter() { return m_chapter; }
-	inline void	SetChapter(int chapter) { m_chapter = chapter; }
+	int  GetTsi() const { return m_tsi; }
+	void SetTsi(int tsi) { m_tsi = tsi; }
+	int  GetPgci() const { return m_pgci; }
+	void SetPgci(int pgci) { m_pgci = pgci; }
+	bool IsMenu() const { return m_menu; }
+	void SetMenu(int menu) { m_menu = menu; }
+	wxString GetEntry() { return m_entry; }
+	void SetEntry(wxString entry) { m_entry = entry; }
+	int GetChapter() const { return m_chapter; }
+	void SetChapter(int chapter) { m_chapter = chapter; }
 	
-	inline bool IsPlayAll() { return m_playAll; }
-	inline void SetPlayAll(bool value) { m_playAll = value; }
+	bool IsPlayAll() const { return m_playAll; }
+	void SetPlayAll(bool value) { m_playAll = value; }
 	
-	inline bool IsPlayAllTitlesets() { return m_playAllTitlesets; }
-	inline void SetPlayAllTitlesets(bool value) { m_playAllTitlesets = value; }
+	bool IsPlayAllTitlesets() const { return m_playAllTitlesets; }
+	void SetPlayAllTitlesets(bool value) { m_playAllTitlesets = value; }
 	
-	inline int  GetAudio() { return m_audio; }
-	inline void	SetAudio(int audio) { m_audio = audio; }
-	inline int  GetSubtitle() { return m_subtitle; }
-	inline void	SetSubtitle(int subtitle) { m_subtitle = subtitle; }
+	int  GetAudio() const { return m_audio; }
+	void SetAudio(int audio) { m_audio = audio; }
+	int  GetSubtitle() const { return m_subtitle; }
+	void SetSubtitle(int subtitle) { m_subtitle = subtitle; }
 	
 	/** Returns true if action is valid */
 	bool IsValid(DVD* dvd, int tsi, int pgci, bool menu, wxString buttonId = wxT(""),
@@ -88,4 +81,4 @@ private:
 
 extern const wxArrayString s_entries;
 
-#endif /* DVDACTION_H_ */
+#endif // DVDACTION_H
