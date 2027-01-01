@@ -19,8 +19,8 @@ public:
 		m_progressDlg->AddDetailMsg(_("Executing command: ") + command);
 		return wxPipeExecute::Execute(command, inputFile, outputFile);
 	}
-	
-	virtual void ProcessOutput(wxString line) {
+
+	void ProcessOutput(wxString line) override {
 		m_progressDlg->AddDetailText(line + _T("\n"));
 	}
 
@@ -101,9 +101,9 @@ public:
 		m_initSubStep = m_progressDlg->GetSubStep();
 		m_totalFrames = totalFrames;
 	}
-	virtual ~AVConvExecute() {}
+	~AVConvExecute() override {}
 
-	virtual void ProcessOutput(wxString line) {
+	void ProcessOutput(wxString line) override {
 		if (line.Find(wxT("buffer underflow")) >= 0
 				|| line.Find(wxT("packet too large, ignoring buffer limits")) >= 0
 				|| line.Find(wxT("Last message repeated")) >= 0 // Last message repeated X times
@@ -136,9 +136,9 @@ public:
 	AVConvTimeExecute(ProgressDlg* progressDlg): ProcessExecute(progressDlg),
 			m_pattern(wxT(".*time=([0-9:\\.]+).*")), m_trackGain(0), m_maxVolume(0), m_ok(false) {
 	}
-	virtual ~AVConvTimeExecute() {}
+	~AVConvTimeExecute() override {}
 
-	virtual void ProcessOutput(wxString line) {
+	void ProcessOutput(wxString line) override {
 		if (line.Contains(wxT("track_gain ="))) {
 			int n1 = line.Index(wxT("track_gain ="));
 			int n2 = line.Index(wxT(" dB"));
@@ -163,15 +163,15 @@ public:
 		m_progressDlg->AddDetailText(line + _T("\n"));
 	}
 	
-	bool IsOk() {
+	bool IsOk() const {
 		return m_ok;
 	}
 	
-	double GetTrackGain() {
+	double GetTrackGain() const {
 		return m_trackGain;
 	}
 	
-	double GetMaxVolume() {
+	double GetMaxVolume() const {
 		return m_maxVolume;
 	}
 
@@ -187,10 +187,10 @@ public:
 	AVConvTimeProgExecute(wxProgressDialog* progressDlg): ProgramProcess(progressDlg),
 			m_pattern(wxT(".*time=([0-9:\\.]+).*")), m_trackGain(0), m_maxVolume(0), m_ok(false) {
 	}
-	virtual ~AVConvTimeProgExecute() {}
+	~AVConvTimeProgExecute() override {}
 
 	/** Processes output line */
-	virtual void ProcessOutput(const wxString& line, bool errorStream) {
+	void ProcessOutput(const wxString& line, bool errorStream) override {
 		if (m_pattern.Matches(line)) {
 			wxString time = m_pattern.GetMatch(line, 1);
 			progDlg->Pulse(_("Analysis of audio") + wxString(wxT(": ")) + time);
@@ -218,15 +218,15 @@ public:
 			progDlg->Pulse();
 	}
 	
-	bool IsOk() {
+	bool IsOk() const {
 		return m_ok;
 	}
 	
-	double GetTrackGain() {
+	double GetTrackGain() const {
 		return m_trackGain;
 	}
 	
-	double GetMaxVolume() {
+	double GetMaxVolume() const {
 		return m_maxVolume;
 	}
 
@@ -246,16 +246,16 @@ public:
 		m_initSubStep = m_progressDlg->GetSubStep();
 		m_percent = 0;
 	}
-	virtual ~SpumuxExecute() {};
+	~SpumuxExecute() override {};
 
-	bool Execute(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString) {
+	bool Execute(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString) override {
 		m_progressDlg->AddDetailMsg(_("Executing command: ") + command);
 		bool result = wxPipeExecute::Execute(command, inputFile, outputFile);
 		m_progressDlg->SetSubStep(m_initSubStep + 50);
 		return result && !m_error;
 	}
-	
-	virtual void ProcessOutput(wxString line) {
+
+	void ProcessOutput(wxString line) override {
 		if (line.StartsWith(wxT("ERR:"))) {
 			m_progressDlg->AddDetailMsg(line, *wxRED);
 			m_error = m_error || line.StartsWith(wxT("ERR:  Cannot pick button masks"));
@@ -274,7 +274,7 @@ public:
 			m_progressDlg->AddDetailText(line + _T("\n"));
 	}
 
-	virtual bool IsCanceled() {
+	bool IsCanceled() override {
 		return m_progressDlg->WasCanceled();
 	}
 
