@@ -39,6 +39,20 @@ jobs:
           pacman -Q ffmpeg wxwidgets-gtk3 wxsvg gcc glibc
           wx-config --version
 
+          arch_ffmpeg=$(pacman -Q ffmpeg | awk '{print $2}' | sed -E 's/^[0-9]+://; s/-[0-9]+$//')
+          arch_wx=$(pacman -Q wxwidgets-gtk3 | awk '{print $2}' | sed -E 's/^[0-9]+://; s/-[0-9]+$//')
+          arch_wxsvg=$(pacman -Q wxsvg | awk '{print $2}' | sed -E 's/^[0-9]+://; s/-[0-9]+$//')
+
+          up_ffmpeg=$(curl -fsSL https://ffmpeg.org/releases/ | grep -oE 'ffmpeg-[0-9]+(\.[0-9]+)+\.tar\.xz' | sed -E 's/^ffmpeg-|\.tar\.xz$//g' | sort -V | tail -n 1)
+          up_wx=$(curl -fsSL https://api.github.com/repos/wxWidgets/wxWidgets/releases | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"v?[0-9]+(\.[0-9]+)+"' | head -n 1 | sed -E 's/.*"v?([0-9]+(\.[0-9]+)+)".*/\1/')
+
+          echo "FFmpeg:    Arch=$arch_ffmpeg | Upstream=$up_ffmpeg"
+          echo "wxWidgets: Arch=$arch_wx | Upstream=$up_wx"
+          echo "wxSVG:     Arch=$arch_wxsvg"
+
+          [ "$arch_ffmpeg" = "$up_ffmpeg" ] || echo "::warning::Arch FFmpeg ($arch_ffmpeg) differs from upstream ($up_ffmpeg)"
+          [ "$arch_wx" = "$up_wx" ]         || echo "::warning::Arch wxWidgets ($arch_wx) differs from upstream ($up_wx)"
+
       - name: autogen + configure
         run: |
           ./autogen.sh

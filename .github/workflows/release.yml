@@ -16,8 +16,7 @@ permissions:
   contents: read
 
 env:
-  FFMPEG_VERSION: 9.0.2
-  WX_VERSION: 3.2.12
+  WX_VERSION: 3.4.0
   WXSVG_VERSION: 1.5.25
   # Bump to force a rebuild of the cached dependencies (e.g. after changing
   # their configure flags in build-linux-bundle.sh).
@@ -77,13 +76,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Resolve latest FFmpeg version
+        id: ffmpeg
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
+          ffmpeg_ver=$(curl -fsSL https://ffmpeg.org/releases/ \
+            | grep -oE 'ffmpeg-[0-9]+(\.[0-9]+)+\.tar\.xz' \
+            | sed -E 's/^ffmpeg-|\.tar\.xz$//g' \
+            | sort -V \
+            | tail -n 1)
+          wx_ver=$(curl -fsSL https://api.github.com/repos/wxWidgets/wxWidgets/releases \
+            | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"v?[0-9]+(\.[0-9]+)+"' \
+            | head -n 1 \
+            | sed -E 's/.*"v?([0-9]+(\.[0-9]+)+)".*/\1/')
+          [ -n "$ffmpeg_ver" ] || { echo "::error::Failed to resolve latest FFmpeg version"; exit 1; }
+          [ -n "$wx_ver" ]     || { echo "::error::Failed to resolve latest wxWidgets version"; exit 1; }
+          echo "Resolved FFmpeg: $ffmpeg_ver | wxWidgets: $wx_ver"
+          echo "ffmpeg=$ffmpeg_ver" >> "$GITHUB_OUTPUT"
+          echo "wx=$wx_ver"         >> "$GITHUB_OUTPUT"
+
       - name: Cache FFmpeg/wxWidgets/wxSVG builds
         uses: actions/cache@v4
         with:
           path: /opt/dvdstyler-deps
-          key: deps-jammy-ffmpeg${{ env.FFMPEG_VERSION }}-wx${{ env.WX_VERSION }}-wxsvg${{ env.WXSVG_VERSION }}-rev${{ env.DEPS_CACHE_REV }}
+          key: deps-jammy-ffmpeg${{ steps.ffmpeg.outputs.ffmpeg  }}-wx${{ steps.ffmpeg.outputs.wx }}-wxsvg${{ env.WXSVG_VERSION }}-rev${{ env.DEPS_CACHE_REV }}
 
       - name: Build bundle
+        env:
+          FFMPEG_VERSION: ${{ steps.deps.outputs.ffmpeg }}
+          WX_VERSION: ${{ steps.deps.outputs.wx }}
         run: OUT_DIR="$PWD/dist" .github/scripts/build-linux-bundle.sh
 
       - uses: actions/upload-artifact@v4

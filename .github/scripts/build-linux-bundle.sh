@@ -18,8 +18,21 @@
 #   JOBS          parallel make jobs
 set -euo pipefail
 
-FFMPEG_VERSION=${FFMPEG_VERSION:-9.0.2}
-WX_VERSION=${WX_VERSION:-3.2.12}
+resolve_latest_ffmpeg() {
+   curl -fsSL https://ffmpeg.org/releases/ \
+     | grep -oE 'ffmpeg-[0-9]+(\.[0-9]+)+\.tar\.xz' \
+     | sed -E 's/^ffmpeg-|\.tar\.xz$//g' \
+     | sort -V \
+     | tail -n 1
+}
+
+resolve_latest_wx() {
+  curl -fsSL https://api.github.com/repos/wxWidgets/wxWidgets/releases \
+    | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"v?[0-9]+(\.[0-9]+)+"' \
+    | head -n 1 \
+    | sed -E 's/.*"v?([0-9]+(\.[0-9]+)+)".*/\1/'
+}
+
 WXSVG_VERSION=${WXSVG_VERSION:-1.5.25}
 DEPS_PREFIX=${DEPS_PREFIX:-/opt/dvdstyler-deps}
 OUT_DIR=${OUT_DIR:-$PWD/dist}
@@ -269,6 +282,14 @@ verify_bundle() {
 }
 
 [ "${SKIP_APT:-0}" = 1 ] || install_build_deps
+if [ -z "${FFMPEG_VERSION:-}" ]; then
+  FFMPEG_VERSION=$(resolve_latest_ffmpeg)
+  [ -n "$FFMPEG_VERSION" ] || { echo "cannot resolve latest FFmpeg version" >&2; exit 1; }
+fi
+if [ -z "${WX_VERSION:-}" ]; then
+  WX_VERSION=$(resolve_latest_wx)
+  [ -n "$WX_VERSION" ] || { echo "cannot resolve latest wxWidgets version" >&2; exit 1; }
+fi
 build_deps
 build_dvdstyler
 assemble_bundle
