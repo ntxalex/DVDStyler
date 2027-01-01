@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        mediaenc_ffmpeg.h
-// Purpose:     FFMPEG Media Encoder
-// Author:      Alex Thuering
-// Created:     04.08.2007
-// RCS-ID:      $Id: mediaenc_ffmpeg.h,v 1.15 2016/10/05 19:51:30 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WX_FFMPEG_MEDIA_ENCODER_H
 #define WX_FFMPEG_MEDIA_ENCODER_H

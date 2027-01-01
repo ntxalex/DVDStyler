@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        utils.h
-// Purpose:     Miscellaneous utilities
-// Author:      Alex Thuering
-// Created:	23.10.2003
-// RCS-ID:      $Id: utils.h,v 1.4 2012/04/01 23:25:43 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WXVILLALIB_UTILS_H
 #define WXVILLALIB_UTILS_H

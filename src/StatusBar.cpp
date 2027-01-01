@@ -1,19 +1,12 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        StatusBar.cpp
-// Purpose:     Status bar for main window
-// Author:      Alex Thuering
-// Created:     28.12.2008
-// RCS-ID:      $Id: StatusBar.cpp,v 1.9 2017/11/25 15:56:34 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "StatusBar.h"
 #include "DVD.h"
 
 class StatSideText: public wxControl {
 public:
 	StatSideText(wxWindow *parent): wxControl(parent, wxID_ANY) {}
-	~StatSideText() {};
+	~StatSideText() override {};
 	virtual void OnPaint(wxPaintEvent& event);
 	virtual void OnEraseBackground(wxEraseEvent &event) {}
 private:

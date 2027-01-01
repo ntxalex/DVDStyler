@@ -22,12 +22,13 @@
 #include "compat.h" /* needed for bool */
 #include "dvdvm.h"
 #include "dvdvmy.h"
-extern void dvdvmlerror(const char *errorMesage, const char *dvdvmtext);
 
 %}
 
+%option prefix="dvdvm"
 %option noyywrap
 %option never-interactive
+%option noinput
 %option nounput
 
 blank           [ \t\n]

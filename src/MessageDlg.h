@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MessageDlg.h
-// Purpose:     Message dialog with "Don't show again" checkbox
-// Author:      Alex Thuering
-// Created:     26.03.2009
-// RCS-ID:      $Id: MessageDlg.h,v 1.2 2013/10/25 21:19:16 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef DS_MESSAGE_DLG_H
 #define DS_MESSAGE_DLG_H
@@ -18,7 +11,7 @@
 class MessageDlg: public wxDialog {
 public:
 	MessageDlg(wxWindow *parent, const wxString& message, const wxString& caption, long style = wxOK|wxCENTRE);
-	int ShowModal();
+	int ShowModal() override;
 	bool IsShowAgain();
 	
 private:

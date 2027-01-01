@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuObjectDef.h
-// Purpose:     The class to store a DVD menu object definition
-// Author:      Alex Thuering
-// Created:     5.03.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MENU_OBJECT_DEF_H
 #define MENU_OBJECT_DEF_H
@@ -54,7 +48,7 @@ struct MenuObjectSize {
 class MenuObjectDef {
 public:
 	/** Constructor */
-	MenuObjectDef(wxSVGDocument* svg = NULL);
+	MenuObjectDef(wxSVGDocument* svg = nullptr);
 	/** Destructor */
 	virtual ~MenuObjectDef();
 	
@@ -91,9 +85,9 @@ public:
 	
 	const wxSVGLength& GetTextOffset() const { return m_textOffset; }
 	void SetTextOffset(const wxSVGLength& textOffset) { m_textOffset = textOffset; }
-	
-	inline bool IsDefaultSize() { return m_defaultSize; }
-	inline void SetDefaultSize(bool value = true) { m_defaultSize = value; }
+
+	bool IsDefaultSize() const { return m_defaultSize; }
+	void SetDefaultSize(const bool value = true) { m_defaultSize = value; }
 	
 	MenuObjectSize& GetDefaultWidth() { return m_defaultWidth; }
 	MenuObjectSize& GetDefaultHeight() { return m_defaultHeight; }
@@ -126,7 +120,7 @@ public:
 	static const wxArrayString& GetParamTypes();
 	
 	void SetButtonState(MenuButtonState buttonState);
-	MenuButtonState GetButtonState() { return m_buttonState; }
+	MenuButtonState GetButtonState() const { return m_buttonState; }
 	
 protected:
 	bool m_deleteSVG;
@@ -152,4 +146,4 @@ protected:
 	wxSVGVideoElement* GetVideoElement(const wxString& name);
 };
 
-#endif /* MENUOBJECTDEF_H_ */
+#endif // MENU_OBJECT_DEF_H

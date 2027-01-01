@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        VerticalToolbar.cpp
-// Purpose:     wxVerticalToolbar class
-// Author:      Alex Thuering
-// Created:	11.03.2003
-// RCS-ID:      $Id: VerticalToolbar.cpp,v 1.6 2017/02/25 10:24:30 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "VerticalToolbar.h"
 #include <wx/image.h>

@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ChaptersDlg.h
-// Purpose:     The chapters dialog
-// Author:      Alex Thuering
-// Created:     19.04.2010
-// RCS-ID:      $Id: ChaptersDlg.h,v 1.6 2015/10/03 13:29:57 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 #ifndef CHAPTERS_DLG_H
 #define CHAPTERS_DLG_H
 
@@ -37,7 +30,7 @@ public:
 	/** Constructor */
 	ChaptersDlg(wxWindow* parent, DVD* dvd, int tsi, int pgci, int vobi, Vob* vob);
 	/** Destructor */
-	virtual ~ChaptersDlg();
+	~ChaptersDlg() override;
 
 	//(*Declarations(ChaptersDlg)
 	wxSpinCtrl* m_pauseSpin;

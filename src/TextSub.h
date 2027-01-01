@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TextSub.h
-// Purpose:     The class to store a DVD TextSub parameters
-// Author:      Alex Thuering
-// Created:	    09.04.2011
-// RCS-ID:      $Id: TextSub.h,v 1.4 2016/04/19 23:09:52 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef TEXTSUB_H
 #define TEXTSUB_H
@@ -29,7 +22,7 @@ public:
 	wxString GetFilename() { return m_filename; }
 	void SetFilename(wxString value) { m_filename = value; }
 	
-	bool GetForce() { return m_force; }
+	bool GetForce() const { return m_force; }
 	void SetForce(bool value) { m_force = value; }
 	
 	wxString GetCharacterSet() { return m_characterSet; }
@@ -43,7 +36,7 @@ public:
 	wxString GetFontStyle() { return m_fontStyle; }
 	void SetFontStyle(const wxString& value) { m_fontStyle = value; }
 
-	double GetFontSize() { return m_fontSize; }
+	double GetFontSize() const { return m_fontSize; }
 	void SetFontSize(double value) { m_fontSize = value; }
 	
     wxColour GetFillColour() { return m_fillColour; }
@@ -52,40 +45,40 @@ public:
     wxColour GetOutlineColour() { return m_outlineColour; }
     void SetOutlineColour(const wxColour& value) { m_outlineColour = value; }
     
-    double GetOutlineThickness() { return m_outlineThickness; }
+    double GetOutlineThickness() const { return m_outlineThickness; }
     void SetOutlineThickness(double value) { m_outlineThickness = value; }
     
     wxColour GetShadowColour() { return m_shadowColour; }
     void SetShadowColour(const wxColour& value) { m_shadowColour = value; }
     
-    wxPoint GetShadowOffset() { return m_shadowOffset; }
+    wxPoint GetShadowOffset() const { return m_shadowOffset; }
     void SetShadowOffset(const wxPoint& value) { m_shadowOffset = value; }
 	
-	wxAlignment GetAlignment() { return m_alignment; }
+	wxAlignment GetAlignment() const { return m_alignment; }
 	void SetAlignment(wxAlignment value) { m_alignment = value; }
 	
-	int GetLeftMargin() { return m_leftMargin; }
+	int GetLeftMargin() const { return m_leftMargin; }
 	void SetLeftMargin(int value) { m_leftMargin = value; }
 	
-	int GetRightMargin() { return m_rightMargin; }
+	int GetRightMargin() const { return m_rightMargin; }
 	void SetRightMargin(int value) { m_rightMargin = value; }
 	
-	int GetTopMargin() { return m_topMargin; }
+	int GetTopMargin() const { return m_topMargin; }
 	void SetTopMargin(int value) { m_topMargin = value; }
 	
-	int GetBottomMargin() { return m_bottomMargin; }
+	int GetBottomMargin() const { return m_bottomMargin; }
 	void SetBottomMargin(int value) { m_bottomMargin = value; }
 	
-	double GetSubtitleFps() { return m_subtitleFps; }
+	double GetSubtitleFps() const { return m_subtitleFps; }
 	void SetSubtitleFps(double value) { m_subtitleFps = value; }
 	
-	double GetMovieFps() { return m_movieFps; }
+	double GetMovieFps() const { return m_movieFps; }
 	void SetMovieFps(double value) { m_movieFps = value; }
 	
-	wxSize GetMovieSize() { return m_movieSize; }
+	wxSize GetMovieSize() const { return m_movieSize; }
 	void SetMovieSize(wxSize value) { m_movieSize = value; }
 	
-	AspectRatio GetAspectRatio() { return m_aspectRatio; }
+	AspectRatio GetAspectRatio() const { return m_aspectRatio; }
 	void SetAspectRatio(AspectRatio value) { m_aspectRatio = value; }
 	
 	wxSvgXmlNode* GetXML(DVDFileType type);

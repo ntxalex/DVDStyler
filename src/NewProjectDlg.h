@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        NewProjectDlg.h
-// Purpose:     New project dialog
-// Author:      Alex Thuering
-// Created:     29.10.2006
-// RCS-ID:      $Id: NewProjectDlg.h,v 1.9 2013/01/10 15:29:57 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef NEW_PROJECT_DLG_H
 #define NEW_PROJECT_DLG_H
@@ -21,7 +14,7 @@ public:
 	 * Constructor. 
 	 */
 	NewProjectDlg(wxWindow *parent, bool create = true);
-	virtual ~NewProjectDlg() {}
+	~NewProjectDlg() override {}
 	
 	wxString GetLabel();
 	DvdResolution GetDvdResolution();

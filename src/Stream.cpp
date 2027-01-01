@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Stream.cpp
-// Purpose:     The class to store stream information
-// Author:      Alex Thuering
-// Created:     25.10.2013
-// RCS-ID:      $Id: Stream.cpp,v 1.11 2016/12/17 17:27:38 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Stream.h"
 #include "Vob.h"

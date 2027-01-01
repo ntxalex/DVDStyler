@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        AudioPropDlg.h
-// Author:      Alex Thuering
-// Created:     23.07.2011
-// RCS-ID:      $Id: AudioPropDlg.h,v 1.10 2016/06/04 22:05:36 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef AUDIO_PROP_DLG_H
 #define AUDIO_PROP_DLG_H
@@ -32,7 +26,7 @@
 class AudioPropDlg: public wxDialog {
 public:
 	AudioPropDlg(wxWindow* parent,Vob* vob, const wxString& audioFile, const wxString& langCode, int streamIdx);
-	virtual ~AudioPropDlg();
+	~AudioPropDlg() override;
 	
     /** Returns selected audio format */
     AudioFormat GetAudioFormat();

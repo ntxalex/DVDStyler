@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        NewProjectDlg.cpp
-// Purpose:     New project dialog
-// Author:      Alex Thuering
-// Created:     23.03.2009
-// RCS-ID:      $Id: WelcomeDlg.cpp,v 1.6 2012/09/02 14:49:25 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "WelcomeDlg.h"
 #include "Config.h"

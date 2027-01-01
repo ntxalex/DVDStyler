@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuPalettes.h
-// Purpose:     The class to create and store menu palettes 
-// Author:      Alex Thuering
-// Created:	04.11.2006
-// RCS-ID:      $Id: MenuPalettes.cpp,v 1.6 2014/02/25 11:08:27 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "MenuPalettes.h"
 #include <wx/log.h>

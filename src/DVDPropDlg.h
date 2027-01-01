@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DVDPropDlg.h
-// Purpose:     DVD properties dialog
-// Author:      Alex Thuering
-// Created:     7.03.2005
-// RCS-ID:      $Id: DVDPropDlg.h,v 1.4 2010/05/28 19:46:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef DVD_PROP_DLG_H
 #define DVD_PROP_DLG_H
@@ -18,11 +11,12 @@
 class DVDPropDlg: public NewProjectDlg {
 public:
     DVDPropDlg(wxWindow *parent, DVD* dvd);
-	virtual ~DVDPropDlg() {}
+
+    ~DVDPropDlg() override {}
 
 protected:
-	void CreatePropPanel(wxSizer* sizer);
-	bool SetValues();
+	void CreatePropPanel(wxSizer* sizer) override;
+	bool SetValues() override;
 
 private:
 	DVD* m_dvd;

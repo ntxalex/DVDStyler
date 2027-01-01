@@ -33,20 +33,14 @@ AC_PROG_CC
 AC_PROG_CXX
 AC_PROG_CXXCPP
 AC_PROG_OBJCXX
-AC_PROG_LEX(noyywrap)
-if test "x$LEX" = "x:"; then
-  AC_MSG_ERROR([
-    DVDStyler requires lex (flex).
-    Please check that flex is in path.
+AC_PATH_PROG([FLEX], [flex])
+AS_IF([test -z "$FLEX"], [
+  AC_MSG_ERROR([flex is required to build this project.])
 ])
-fi
-AC_PROG_YACC
-if test "x$YACC" = "x:"; then
-  AC_MSG_ERROR([
-    DVDStyler requires yacc (bison).
-    Please check that bison is in path.
+AC_PATH_PROG([BISON], [bison])
+AS_IF([test -z "$BISON"], [
+  AC_MSG_ERROR([bison is required to build this project.])
 ])
-fi
 PKG_PROG_PKG_CONFIG()
 
 dnl debug flags

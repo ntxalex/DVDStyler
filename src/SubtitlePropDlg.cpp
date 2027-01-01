@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SubtitlePropDlg.cpp
-// Purpose:     The subtitle properties dialog
-// Author:      Alex Thuering
-// Created:     24.02.2010
-// RCS-ID:      $Id: SubtitlePropDlg.cpp,v 1.15 2016/04/19 23:09:52 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "SubtitlePropDlg.h"
 #include "DVD.h"

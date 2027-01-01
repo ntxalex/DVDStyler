@@ -1,18 +1,12 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Utils.h
-// Purpose:     Miscellaneous utilities
-// Author:      Alex Thuering
-// Created:		06.04.2008
-// RCS-ID:      $Id: SysUtils.cpp,v 1.6 2016/07/04 21:10:43 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "SysUtils.h"
 #include "Config.h"
 #include <wx/dir.h>
 #include <wx/progdlg.h>
 #include <wx/log.h>
+#include <wx/wupdlock.h>
 
 #ifdef __WXMSW__
 #include <wx/msw/wrapwin.h>
@@ -203,86 +197,116 @@ void EnumDevices(wxArrayString& devices, wxComboBox* deviceChoice) {
 	}
 }
 #elif defined(__WXMSW__)
-const int BUFFER_SIZE = 512;
-
-wxString GetDriveString(WCHAR* deviceId) {
-	wxString result;
-	int nLength = wcslen(deviceId);
-	deviceId[nLength] = '\\';
-	deviceId[nLength + 1] = 0;
-	// get volume mount point for the device path.
-	WCHAR volume[BUFFER_SIZE];
-	if (GetVolumeNameForVolumeMountPoint(deviceId, volume, BUFFER_SIZE)) {
-		TCHAR bufd[BUFFER_SIZE];
-		TCHAR drive[] = TEXT("C:\\");
-		for (TCHAR c = TEXT('C'); c <= TEXT('Z');  c++) {
-			drive[0] = c;
-			if (GetVolumeNameForVolumeMountPoint(drive, bufd, BUFFER_SIZE) && !wcscmp(bufd, volume)) {
-				result = wxString(drive, wxConvISO8859_1).Mid(0, 2);
-				break;
-			}
-		}
-	}
-	deviceId[nLength] = 0;
-	return result;
-}
-
 wxString GetProductId(HANDLE hDevice) {
-	STORAGE_PROPERTY_QUERY query;
-	query.PropertyId = StorageAdapterProperty;
-	query.QueryType = PropertyStandardQuery;
-	UCHAR outBuf[512];
-	ULONG returnedLength = 0;
-	bool status = DeviceIoControl(hDevice, IOCTL_STORAGE_QUERY_PROPERTY, &query, sizeof(STORAGE_PROPERTY_QUERY),
-			&outBuf, 512, &returnedLength, NULL);
-	if (!status)
-		return wxT("");
+	STORAGE_PROPERTY_QUERY query{};
 	query.PropertyId = StorageDeviceProperty;
 	query.QueryType = PropertyStandardQuery;
-	status = DeviceIoControl(hDevice, IOCTL_STORAGE_QUERY_PROPERTY, &query, sizeof(STORAGE_PROPERTY_QUERY),
-			&outBuf, 512, &returnedLength, NULL);
-	if (!status)
-		return wxT("");
-	PSTORAGE_DEVICE_DESCRIPTOR  devDesc = (PSTORAGE_DEVICE_DESCRIPTOR) outBuf;
-	PUCHAR p = (PUCHAR) outBuf;
-	if (devDesc->ProductIdOffset && p[devDesc->ProductIdOffset])
-		return wxString((char*) (p + devDesc->ProductIdOffset), wxConvISO8859_1);
-	return wxT("");
+
+	alignas(STORAGE_DEVICE_DESCRIPTOR) UCHAR outBuf[512];
+	DWORD returnedLength = 0;
+
+	if (!DeviceIoControl(hDevice, IOCTL_STORAGE_QUERY_PROPERTY,
+			&query, sizeof(query),
+			outBuf, sizeof(outBuf),
+			&returnedLength, nullptr)) {
+		return wxEmptyString;
+			}
+
+	if (returnedLength < sizeof(STORAGE_DEVICE_DESCRIPTOR)) {
+		return wxEmptyString;
+	}
+
+	const auto* devDesc = reinterpret_cast<const STORAGE_DEVICE_DESCRIPTOR*>(outBuf);
+	const DWORD offset = devDesc->ProductIdOffset;
+
+	if (offset >= sizeof(STORAGE_DEVICE_DESCRIPTOR) && offset < returnedLength) {
+		const char* rawId = reinterpret_cast<const char*>(outBuf + offset);
+		const size_t maxLen = returnedLength - offset;
+		const size_t len = strnlen(rawId, maxLen);
+
+		if (len > 0) {
+			wxString id(rawId, wxConvISO8859_1, len);
+			return id.Trim(true).Trim(false);
+		}
+	}
+
+	return wxEmptyString;
 }
 
 wxString GetProductId(const wxString& drive) {
-	TCHAR volPath[MAX_PATH];
-	if (GetVolumePathName(drive.wc_str(), volPath, sizeof(volPath))) {
-		for (size_t cchVolPath = _tcslen(volPath);
-				cchVolPath > 0 && volPath[cchVolPath - 1] == TEXT('\\');
-				cchVolPath--) {
-			volPath[cchVolPath - 1] = TEXT('\0');
+	if (drive.IsEmpty()) {
+		return wxEmptyString;
+	}
+
+	WCHAR devicePath[MAX_PATH];
+
+	// Fast path: standard drive letter (e.g., "D:" or "D:\") -> "\\.\D:"
+	if (drive.length() <= 3 && drive[1] == L':' &&
+		(drive.length() == 2 || drive[2] == L'\\')) {
+		devicePath[0] = L'\\';
+		devicePath[1] = L'\\';
+		devicePath[2] = L'.';
+		devicePath[3] = L'\\';
+		devicePath[4] = drive[0];
+		devicePath[5] = L':';
+		devicePath[6] = L'\0';
+		} else {
+			// General path fallback (e.g., folder mount points or UNC paths)
+			WCHAR volPath[MAX_PATH];
+			if (!GetVolumePathNameW(drive.wc_str(), volPath, MAX_PATH)) {
+				return wxEmptyString;
+			}
+
+			size_t len = wcslen(volPath);
+			while (len > 0 && volPath[len - 1] == L'\\') {
+				volPath[--len] = L'\0';
+			}
+
+			if (volPath[0] == L'\\') {
+				if (len >= MAX_PATH) {
+					return wxEmptyString;
+				}
+				wmemcpy(devicePath, volPath, len + 1);
+			} else {
+				if (len + 4 >= MAX_PATH) {
+					return wxEmptyString;
+				}
+				wmemcpy(devicePath, L"\\\\.\\", 4);
+				wmemcpy(devicePath + 4, volPath, len + 1);
+			}
 		}
 
-		TCHAR volPathWithLeadingPrefix[sizeof(volPath)];
-		if (_sntprintf(volPathWithLeadingPrefix,
-				sizeof(volPathWithLeadingPrefix),
-				volPath[0] == _T('\\') ? _T("%s") : _T("\\\\.\\%s"),
-				volPath) < (int) sizeof(volPathWithLeadingPrefix)) {
-		    HANDLE hDevice = CreateFile(volPathWithLeadingPrefix, 0, FILE_SHARE_READ|FILE_SHARE_WRITE,
-		    		NULL, OPEN_EXISTING, 0, NULL);
-		    if (hDevice != INVALID_HANDLE_VALUE)
-		    	return GetProductId(hDevice);
-		}
+	HANDLE hDevice = CreateFileW(devicePath, 0, FILE_SHARE_READ | FILE_SHARE_WRITE,
+			nullptr, OPEN_EXISTING, 0, nullptr);
+	if (hDevice == INVALID_HANDLE_VALUE) {
+		return wxEmptyString;
 	}
-	return wxT("");
+
+	wxString result = GetProductId(hDevice);
+	CloseHandle(hDevice);
+	return result;
 }
 
 void EnumDevices(wxArrayString& devices, wxComboBox* deviceChoice) {
-	wxString drive = wxT("C:");
-	for (char c = 'C'; c <= 'Z';  c++) {
-		drive[0] = wxChar(c);
-		if (GetDriveType(drive.wc_str()) == DRIVE_CDROM) {
-			devices.Add(drive);
-			deviceChoice->Append(drive + wxT(" ") + GetProductId(drive));
+	// Fetch a bitmask of all active drive letters in a single call
+	const DWORD driveMask = GetLogicalDrives();
+	WCHAR drivePath[] = L"A:\\";
+
+	// Batch UI updates so the combo box doesn't repaint on every append
+	wxWindowUpdateLocker lock(deviceChoice);
+
+	for (int i = 0; i < 26; ++i) {
+		if (driveMask & (1u << i)) {
+			drivePath[0] = static_cast<WCHAR>(L'A' + i);
+			if (GetDriveTypeW(drivePath) == DRIVE_CDROM) {
+				wxString drive(drivePath, 2);
+				devices.Add(drive);
+				deviceChoice->Append(drive + wxS(" ") + GetProductId(drive));
+			}
 		}
 	}
 }
+
 #elif defined(__WXMAC__)
 extern "C++" void EnumDevices(wxArrayString& devices, wxComboBox* deviceChoice);
 #else

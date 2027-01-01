@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SConverter.cpp
-// Purpose:     String converter
-// Author:      Alex Thuering
-// Created:	21.07.2003
-// RCS-ID:      $Id: SConv.cpp,v 1.2 2006/12/06 14:08:03 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "SConv.h"
 

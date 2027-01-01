@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessBurn.cpp
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessBurn.cpp,v 1.4 2015/11/29 17:29:29 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessBurn.h"
 #include "ProcessExecute.h"
@@ -21,7 +15,7 @@ class BurnExecute: public ProgressExecute {
 public:
 	BurnExecute(ProgressDlg* process, wxString filter): ProgressExecute(process, filter), m_burnOk(false) {}
 
-	virtual void ProcessOutput(wxString line) {
+	void ProcessOutput(wxString line) override {
 		if (line.Find(wxT(": writing lead-out")) >= 0)
 			m_burnOk = true;
 		ProgressExecute::ProcessOutput(line);

@@ -1,12 +1,5 @@
-//////////////////////////////////////////////////////////////////////////////
-// Name:        Slideshow.cpp
-// Purpose:     The class to store information for slideshow
-// Author:      Alex Thuering
-// Created:	26.06.2005
-// RCS-ID:      $Id: Slideshow.cpp,v 1.16 2016/10/23 19:04:58 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-//////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Slideshow.h"
 #include "Config.h"

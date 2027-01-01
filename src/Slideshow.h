@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:		Slideshow.h
-// Purpose:		The class to store information for slideshow
-// Author:		Alex Thuering
-// Created:		26.06.2005
-// RCS-ID:		$Id: Slideshow.h,v 1.13 2015/10/03 13:29:57 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:		GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef SLIDESHOW_H
 #define SLIDESHOW_H
@@ -22,11 +15,11 @@ public:
 	Slide(const wxString& filename): m_filename(filename) {}
 	Slide(wxSvgXmlNode* node) { PutXML(node); }
 	
-	inline wxString GetFilename() { return m_filename; }
-	inline void SetFilename(const wxString& filename) { m_filename = filename; }
+	wxString GetFilename() { return m_filename; }
+	void SetFilename(const wxString& filename) { m_filename = filename; }
 	
-	inline const wxString& GetTransition() const { return m_transition; }
-	inline void SetTransition(const wxString& transition) { m_transition = transition; }
+	const wxString& GetTransition() const { return m_transition; }
+	void SetTransition(const wxString& transition) { m_transition = transition; }
 	
 	wxSvgXmlNode* GetXML();
 	bool PutXML(wxSvgXmlNode* node);
@@ -43,24 +36,24 @@ public:
 	Slideshow(const Slideshow& slideshow);
 	~Slideshow();
 	
-	inline VideoFormat GetVideoFormat() { return m_videoFormat; }
-	inline void SetVideoFormat(VideoFormat format) { m_videoFormat = format; }
+	VideoFormat GetVideoFormat() const { return m_videoFormat; }
+	void SetVideoFormat(VideoFormat format) { m_videoFormat = format; }
 	wxSize GetResolution();
-	inline AspectRatio GetAspectRatio() { return m_aspectRatio; }
-	inline void SetAspectRatio(AspectRatio aspectRatio) { m_aspectRatio = aspectRatio; }
+	AspectRatio GetAspectRatio() const { return m_aspectRatio; }
+	void SetAspectRatio(AspectRatio aspectRatio) { m_aspectRatio = aspectRatio; }
 	float GetFPS();
 	
-	inline int GetDuration() { return m_duration; }
-	inline void SetDuration(int duration) { m_duration = duration; }
+	int GetDuration() const { return m_duration; }
+	void SetDuration(int duration) { m_duration = duration; }
 	
-	inline const wxString& GetTransition() const { return m_transition; }
-	inline void SetTransition(const wxString& transition) { m_transition = transition; }
+	const wxString& GetTransition() const { return m_transition; }
+	void SetTransition(const wxString& transition) { m_transition = transition; }
 	
-	inline unsigned int GetCount() { return m_slides.size(); }
-	inline unsigned int size() { return m_slides.size(); }
-	inline Slide* GetSlide(unsigned int idx) { return m_slides[idx]; }
-	inline void AddSlide(Slide* slide) { m_slides.push_back(slide); }
-	inline void RemoveSlide(unsigned int idx) { m_slides.erase(m_slides.begin() + idx); }
+	unsigned int GetCount() const { return m_slides.size(); }
+	unsigned int size() const { return m_slides.size(); }
+	Slide* GetSlide(const unsigned int idx) const { return m_slides[idx]; }
+	void AddSlide(Slide* slide) { m_slides.push_back(slide); }
+	void RemoveSlide(const unsigned int idx) { m_slides.erase(m_slides.begin() + idx); }
 	void Clear();
 	
 	wxImage GetThumbImage(int width, int height);
@@ -68,7 +61,7 @@ public:
 	/** Returns total duration of slideshow (sec) */
 	int GetResultDuration();
 	
-	wxSvgXmlNode* GetXML(DVDFileType type, wxSvgXmlNode* node = NULL);
+	wxSvgXmlNode* GetXML(DVDFileType type, wxSvgXmlNode* node = nullptr);
 	bool PutXML(wxSvgXmlNode* node);
 	
 	static void GetTransitions(wxArrayString& transitions, wxArrayString& labels);

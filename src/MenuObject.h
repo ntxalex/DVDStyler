@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuObject.h
-// Purpose:     The class to store a DVD Menu Object
-// Author:      Alex Thuering
-// Created:	04.11.2006
-// RCS-ID:      $Id: MenuObject.h,v 1.34 2016/01/29 16:43:00 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MENU_OBJECT_H
 #define MENU_OBJECT_H
@@ -15,8 +8,6 @@
 #include "DVDAction.h"
 #include "MenuObjectDef.h"
 #include <wx/image.h>
-#include <wx/dynarray.h>
-#include <wxSVG/SVGLength.h>
 #include <vector>
 using namespace std;
 
@@ -46,22 +37,22 @@ public:
 	/** Constructor */
 	MenuObject(Menu* menu, bool vmg, wxString fileName = wxT(""), int x = 0, int y = 0, wxString param = wxT(""));
 	/** Destructor */
-	virtual ~MenuObject();
+	~MenuObject() override;
 	
 	/** Returns id of menu object */
 	virtual wxString GetId(bool translate = false);
 	/** Returns true id this menu object is a button */
-	inline bool IsButton() { return m_button; }
+	bool IsButton() const { return m_button; }
 	/** Returns button action */
-	inline DVDAction& GetAction() { return m_action; }
+	DVDAction& GetAction() { return m_action; }
 	
 	/** Returns true, if it's an auto-execute button. */
-	inline bool IsAutoExecute() { return m_autoExecute; }
+	bool IsAutoExecute() const { return m_autoExecute; }
 	/** Sets, if it's an auto-execute button. */
-	inline void SetAutoExecute(bool autoExecute) { m_autoExecute = autoExecute; }
+	void SetAutoExecute(const bool autoExecute) { m_autoExecute = autoExecute; }
     
-    inline wxString GetFileName() { return m_fileName; }
-    inline wxString GetTitle() { return m_title; }
+    wxString GetFileName() { return m_fileName; }
+    wxString GetTitle() { return m_title; }
     
     int GetX() const;
     void SetX(int value);
@@ -78,16 +69,13 @@ public:
     wxRect GetResultBBox() const;
     wxRect GetFrameBBox(SubStreamMode mode, bool ignorePadding = false);
 	
-	inline bool IsDefaultSize() { return m_defaultSize; }
-	inline void SetDefaultSize(bool value = true) { m_defaultSize = value; }
-	inline bool IsKeepAspectRatio() { return m_keepAspectRatio; }
-	inline void SetKeepAspectRatio(bool value = true) { m_keepAspectRatio = value; }
+	bool IsKeepAspectRatio() const { return m_keepAspectRatio; }
+	void SetKeepAspectRatio(const bool value = true) { m_keepAspectRatio = value; }
     void FixSize(int& width, int& height);
     void UpdateSize();
     void UpdateMatrix(wxSVGMatrix& matrix) const;
     
     int GetChangebaleColourCount(bool drawButtonsOnBackground);
-    const wxSVGLength& GetTextOffset() const { return m_textOffset; }
     
     /** Returns animation elements */
 	vector<wxSVGAnimateElement*> GetAnimations();
@@ -95,17 +83,17 @@ public:
 	void SetAnimations(vector<wxSVGAnimateElement*>& animations);
 	
 	/** Returns true, if video frame must be displayed (if button has image parameter and "jump to title" action) */
-	inline bool IsDisplayVideoFrame() { return m_displayVideoFrame; }
+	bool IsDisplayVideoFrame() { return m_displayVideoFrame; }
 	/** Sets, if video frame must be displayed */
-	inline void SetDisplayVideoFrame(bool displayVideoFrame) { m_displayVideoFrame = displayVideoFrame; }
+	void SetDisplayVideoFrame(bool displayVideoFrame) { m_displayVideoFrame = displayVideoFrame; }
 	/** Returns true, if custom video frame is selected */
-	inline bool IsCustomVideoFrame() { return m_customVideoFrame; }
+	bool IsCustomVideoFrame() { return m_customVideoFrame; }
 	/** Sets, if custom video frame is selected */
-	inline void SetCustomVideoFrame(bool customVideoFrame) { m_customVideoFrame = customVideoFrame; }
+	void SetCustomVideoFrame(bool customVideoFrame) { m_customVideoFrame = customVideoFrame; }
 	/** Returns VOB-ID of displayed frame */
-	inline int GetDisplayVobId() { return m_displayVobId; }
+	int GetDisplayVobId() { return m_displayVobId; }
 	/** Sets VOB-ID of displayed frame */
-	inline void SetDisplayVobId(int displayVobId) { m_displayVobId = displayVobId; }
+	void SetDisplayVobId(int displayVobId) { m_displayVobId = displayVobId; }
 	
     void ToFront();
     void Forward();

@@ -1,7 +1,7 @@
 bin_PROGRAMS = dvdstyler
 dvdstyler_SOURCES = Config.cpp Languages.cpp Utils.cpp SysUtils.cpp Cache.cpp\
  mediaenc.cpp mediaenc_ffmpeg.cpp mediatrc_ffmpeg.cpp mediactrl_ffmpeg.cpp Palette3D.cpp\
- DVDAction.cpp TextSub.cpp Stream.cpp Cell.cpp Vob.cpp Pgc.cpp SubStream.cpp Titleset.cpp DVD.cpp dvdvml.c dvdvmy.c\
+ DVDAction.cpp TextSub.cpp Stream.cpp Cell.cpp Vob.cpp Pgc.cpp SubStream.cpp Titleset.cpp DVD.cpp dvdvml.cpp dvdvmy.cpp\
  MenuObject.cpp MenuPalettes.cpp Menu.cpp Slideshow.cpp MPEG.cpp About.cpp AnimationDlg.cpp\
  MessageDlg.cpp SettingsDlg.cpp NewProjectDlg.cpp WelcomeDlg.cpp DVDPropDlg.cpp TemplateDlg.cpp\
  VideoFrameDlg.cpp MenuActionsDlg.cpp MenuCellsDlg.cpp MenuPropDlg.cpp MenuObjectPropDlg.cpp MenuEditor.cpp\
@@ -36,13 +36,13 @@ dvdstyler_res.o: rc/DVDStyler.rc Version.h
 	cd $(top_srcdir) && $(WX_RESCOMP) -I$(abs_top_builddir)/src -i src/rc/DVDStyler.rc -o $(abs_builddir)/dvdstyler_res.o
 
 EXTRA_DIST = dvdvml.l dvdvmy.y
-MAINTAINERCLEANFILES = dvdvml.c dvdvmy.c dvdvmy.h
+MAINTAINERCLEANFILES = dvdvml.cpp dvdvmy.cpp dvdvmy.h
 
-dvdvml.c: dvdvml.l
-	$(LEX) -s -B -Cem -o$@ -Pdvdvm $<
+dvdvml.cpp: dvdvml.l
+	$(FLEX) -s -B -Cem -o$@ -Pdvdvm $<
 
-dvdvmy.c dvdvmy.h: dvdvmy.y
-	$(YACC) -o dvdvmy.c -d -p dvdvm $<
+dvdvmy.cpp dvdvmy.h: dvdvmy.y
+	$(BISON) --defines=dvdvmy.h -o dvdvmy.cpp -d -p dvdvm $<
 
 dvdvml.o: dvdvmy.h
 

@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TitlePropDlg.cpp
-// Purpose:     DVD title properties dialog
-// Author:      Alex Thuering
-// Created:     31.01.2004
-// RCS-ID:      $Id: TitlePropDlg.cpp,v 1.65 2016/05/11 20:02:37 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "TitlePropDlg.h"
 #include "TitlesetManager.h"

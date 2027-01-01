@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MainWin.cpp
-// Purpose:     Main window
-// Author:      Alex Thuering
-// Created:     10.10.2003
-// RCS-ID:      $Id: MainWin.cpp,v 1.194 2017/11/25 14:39:34 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <src/ButtonEditDlg.h>
 #include "MainWin.h"

@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        mediatrc_ffmpeg.cpp
-// Purpose:     FFMPEG Media Transcoder
-// Author:      Alex Thuering
-// Created:     26.04.2008
-// RCS-ID:      $Id: mediatrc_ffmpeg.cpp,v 1.80 2017/11/25 14:40:13 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "mediatrc_ffmpeg.h"
 #include "Utils.h"

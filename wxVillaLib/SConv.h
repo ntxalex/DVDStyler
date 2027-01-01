@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SConv.h
-// Purpose:     String converter
-// Author:      Alex Thuering
-// Created:	21.07.2003
-// RCS-ID:      $Id: SConv.h,v 1.2 2006/12/06 14:08:03 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     wxWindows licence
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef WXVILLALIB_SCONV_H
 #define WXVILLALIB_SCONV_H

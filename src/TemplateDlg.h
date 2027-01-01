@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        TemplateDlg.h
-// Purpose:     Select DVD menu template dialog
-// Author:      Alex Thuering
-// Created:     20.10.2009
-// RCS-ID:      $Id: TemplateDlg.h,v 1.8 2016/01/04 19:03:43 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef TEMPLATE_DLG_H
 #define TEMPLATE_DLG_H
@@ -34,7 +27,7 @@ class TemplateDlg: public wxDialog {
 public:
 	/** Constructor */
 	TemplateDlg(wxWindow* parent, AspectRatio aspectRatio);
-	virtual ~TemplateDlg();
+	~TemplateDlg() override;
 	
 	/** Returns template file name */
 	wxString GetTemplate();

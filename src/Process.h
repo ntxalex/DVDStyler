@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Process.h
-// Author:      Alex Thuering
-// Created:     26.09.2014
-// RCS-ID:      $Id: Process.h,v 1.2 2014/10/20 05:58:08 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_H
 #define DS_PROCESS_H
@@ -35,13 +29,13 @@ protected:
     ProgressDlg* progressDlg;
 	
 	/** Executes given command */
-	bool Exec(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString);
+	virtual bool Exec(wxString command, wxString inputFile = wxEmptyString, wxString outputFile = wxEmptyString);
 	
 	/** Executes given command in background */
-	bool ExecAsync(wxString command);
+	virtual bool ExecAsync(wxString command);
 	
 	/** Removes given file and print error message if it failed */
-	bool DeleteFile(wxString fname);
+	virtual bool RemoveFile(wxString fname);
 };  
 
 #endif // DS_PROCESS_H

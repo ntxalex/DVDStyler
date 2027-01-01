@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessProjectInfo.h
-// Author:      Alex Thuering
-// Created:     4.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessProjectInfo.cpp,v 1.5 2017/11/25 15:56:34 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessProjectInfo.h"
 #include "DVD.h"

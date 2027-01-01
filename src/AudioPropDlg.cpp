@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        AudioPropDlg.cpp
-// Author:      Alex Thuering
-// Created:     23.07.2011
-// RCS-ID:      $Id: AudioPropDlg.cpp,v 1.16 2016/06/04 22:05:36 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "AudioPropDlg.h"
 #include "mediatrc_ffmpeg.h"

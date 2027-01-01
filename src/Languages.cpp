@@ -1,13 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Languages.cpp
-// Purpose:     Languages dialog
-// Author:      Alex Thuering
-// Created:	23.05.2003
-// Remarks:	Based on LangChoice from audacity
-// RCS-ID:      $Id: Languages.cpp,v 1.12 2012/07/22 09:31:23 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "Languages.h"
 #include <wxVillaLib/utils.h>

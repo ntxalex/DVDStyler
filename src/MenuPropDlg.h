@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        MenuPropDlg.h
-// Purpose:     DVD menu properties dialog
-// Author:      Alex Thuering
-// Created:     25.04.2004
-// RCS-ID:      $Id: MenuPropDlg.h,v 1.15 2016/01/07 17:29:09 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
  
 #ifndef MENU_PROP_DLG_H
 #define MENU_PROP_DLG_H
@@ -21,20 +14,20 @@
 class MenuPropDlg: public wxPropDlg {
 public:
     MenuPropDlg(wxWindow *parent, DVD* dvd, int tsi, int pgci);
-	virtual ~MenuPropDlg();
+    ~MenuPropDlg() override;
   	
   	/** Returns list of commands for choice */
 	wxArrayString GetCommandList();
 	
 protected:
 	/** Creates properties panel */
-	void CreatePropPanel(wxSizer* sizer);
+	void CreatePropPanel(wxSizer* sizer) override;
 	
 	/** Creates panel with buttons */
-	void CreateButtonPane(wxSizer* sizer, bool resetButton = false, bool dontShowCheckbox = false);
+	void CreateButtonPane(wxSizer* sizer, bool resetButton = false, bool dontShowCheckbox = false) override;
 	
 	/** Populate values on the model */
-  	bool SetValues();
+  	bool SetValues() override;
   	
 private:
 	DVD* m_dvd;

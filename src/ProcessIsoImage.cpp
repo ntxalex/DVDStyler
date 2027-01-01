@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessIsoImage.h
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessIsoImage.cpp,v 1.4 2016/12/11 10:34:21 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessIsoImage.h"
 #include "ProcessExecute.h"

@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessProjectInfo.h
-// Author:      Alex Thuering
-// Created:     4.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessProjectInfo.h,v 1.2 2014/10/20 06:08:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_PROJECT_INFO_H
 #define DS_PROCESS_PROJECT_INFO_H
@@ -21,13 +15,13 @@ public:
 	ProcessProjectInfo(ProgressDlg* progressDlg, DVD* dvd);
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+	bool IsNeedExecute() override;
     
     /** Returns true, if gauge need be updated */
-    virtual bool IsUpdateGauge();
+	bool IsUpdateGauge() override;
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
 
 private:
     DVD* dvd;

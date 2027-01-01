@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        DirCtrl.h
-// Purpose:     The control to display a directory listing as tree
-// Author:      Alex Thuering
-// Created:     25.10.2008
-// RCS-ID:      $Id: DirCtrl.cpp,v 1.1 2008/10/25 21:00:20 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "DirCtrl.h"
 

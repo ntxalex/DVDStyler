@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        Menu.h
-// Purpose:     The class to store a DVD Menu
-// Author:      Alex Thuering
-// Created:	    04.11.2003
-// RCS-ID:      $Id: Menu.h,v 1.65 2015/10/03 13:29:57 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef MENU_H
 #define MENU_H

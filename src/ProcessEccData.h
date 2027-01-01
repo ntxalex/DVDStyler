@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessEccData.h
-// Author:      Alex Thuering
-// Created:     3.10.2014 (refactored)
-// RCS-ID:      $Id: ProcessEccData.h,v 1.2 2014/10/20 06:08:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_ECC_DATA_H
 #define DS_PROCESS_ECC_DATA_H
@@ -23,10 +17,10 @@ public:
 	ProcessEccData(ProgressDlg* progressDlg, BurnDlg* burnDlg, const wxString& tmpDir);
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+	bool IsNeedExecute() override;
 
 private:
     BurnDlg* burnDlg;

@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        mediactrl_ffmpeg.cpp
-// Purpose:     Displays video
-// Author:      Alex Thuering
-// Created:     21.01.2011
-// RCS-ID:      $Id: mediactrl_ffmpeg.cpp,v 1.12 2015/08/02 17:31:18 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "mediactrl_ffmpeg.h"
 #include <wx/wx.h>

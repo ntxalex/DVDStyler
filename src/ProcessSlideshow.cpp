@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessSlideshow.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessSlideshow.cpp,v 1.6 2016/12/11 10:06:31 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ProcessSlideshow.h"
 #include "DVD.h"
@@ -216,9 +210,9 @@ bool ProcessSlideshow::GenerateSlideshow(Slideshow* slideshow, const wxString& v
 				audioBitrate, s_config.GetUseMplexForMenus()))
 			return false;
 		if (s_config.GetRemoveTempFiles()) {
-			DeleteFile(m2vFile);
+			RemoveFile(m2vFile);
 			if (concatFile.length())
-				DeleteFile(concatFile);
+				RemoveFile(concatFile);
 		}
 	}
 

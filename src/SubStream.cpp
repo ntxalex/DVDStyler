@@ -1,10 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        SubPicture.cpp
-// Author:      Alex Thuering
-// Created:	    24.02.2018
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "SubStream.h"
 #include <wxSVGXML/svgxmlhelpr.h>

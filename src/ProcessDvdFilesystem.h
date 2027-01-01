@@ -1,11 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ProcessDvdFilesystem.h
-// Author:      Alex Thuering
-// Created:     26.09.2014 (refactored)
-// RCS-ID:      $Id: ProcessDvdFilesystem.h,v 1.2 2014/10/20 06:08:12 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #ifndef DS_PROCESS_DVD_FILESYSTEM_H
 #define DS_PROCESS_DVD_FILESYSTEM_H
@@ -21,10 +15,10 @@ public:
 	ProcessDvdFilesystem(ProgressDlg* progressDlg, DVD* dvd, const wxString& dvdTmpDir, const wxString& dvdOutDir);
 	
 	/** Executes process */
-	virtual bool Execute();
+	bool Execute() override;
     
 	/** Returns true, if process need be executed */
-    virtual bool IsNeedExecute();
+	bool IsNeedExecute() override;
 
 private:
     DVD* dvd;

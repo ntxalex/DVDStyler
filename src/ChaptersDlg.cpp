@@ -1,12 +1,5 @@
-/////////////////////////////////////////////////////////////////////////////
-// Name:        ChaptersDlg.cpp
-// Purpose:     The chapters dialog
-// Author:      Alex Thuering
-// Created:     19.04.2010
-// RCS-ID:      $Id: ChaptersDlg.cpp,v 1.13 2016/05/16 21:13:35 ntalex Exp $
-// Copyright:   (c) Alex Thuering
-// Licence:     GPL
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-FileCopyrightText: © Alex Thüring
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "ChaptersDlg.h"
 #include "TitlePropDlg.h"
