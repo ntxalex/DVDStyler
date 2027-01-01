@@ -16,5 +16,7 @@
 /configure
 /*.bz2
 /DVDStyler.app/
-*.dmg
-.DS_Store
+/*.dmg
+/.DS_Store
+/.idea/
+/cmake-build-*/
