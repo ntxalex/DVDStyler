@@ -1,9 +1,10 @@
-Version 3.4 <2024-05-26>
+Version 3.3 <2027-01-01>
 ------------------------
    
-   * updated ffmpeg to version 9/0
-   * macos: fully supports retina diplays. Now runs natively on Apple Silicon
-
+   * Cross-Platform Build Guides and macOS Bundling Improvements (thanks to thalter)
+   * added GitHub workflow (thanks to thelabcat)
+   * updated ffmpeg to version 9.0 (thanks to thalter and thelabcat)
+   * macos: fully supports retina diplays. Now runs natively on Apple Silicon (thanks to thalter)
 
 Version 3.3 beta 4 <2024-05-26>
 -------------------------------
