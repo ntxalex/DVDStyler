@@ -88,7 +88,7 @@ build_deps() {
   fetch "https://github.com/wxWidgets/wxWidgets/releases/download/v$WX_VERSION/wxWidgets-$WX_VERSION.tar.bz2" wx.tar.bz2
   rm -rf wx-src && mkdir wx-src && tar -xjf wx.tar.bz2 -C wx-src --strip-components=1
   (cd wx-src && mkdir -p build-gtk3 && cd build-gtk3 && ../configure --prefix="$DEPS_PREFIX" \
-      --with-gtk=3 --enable-unicode --enable-mediactrl \
+      --with-gtk=3 --enable-mediactrl \
       --with-libjpeg=builtin --with-libpng=builtin --with-libtiff=builtin \
       --with-zlib=sys --with-expat=sys --with-regex=builtin \
       --without-opengl --without-libnotify --without-sdl --disable-webview \
