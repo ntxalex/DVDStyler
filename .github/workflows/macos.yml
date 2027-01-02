@@ -1,0 +1,55 @@
+# Apple Silicon DMG build, also called by release.yml.
+name: macOS build
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md', 'docs/**', 'locale/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'locale/**']
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  WXSVG_VERSION: 1.5.25
+
+jobs:
+  macos-dmg:
+    name: Self-contained macOS arm64 DMG
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Homebrew dependencies
+        run: |
+          brew install ffmpeg-full dvdauthor autoconf automake libtool libconfig \
+            libexif libsvg-cairo xmlto cdrtools mjpegtools dylibbundler pkgconf \
+            wxwidgets pango flex bison docbook-xsl gettext
+
+      - name: Build, bundle and verify DMG
+        env:
+          OUT_DIR: ${{ github.workspace }}/dist
+        run: bash .github/scripts/build-macos-dmg.sh
+
+      - name: Test DVD generation with the DMG (clean PATH)
+        env:
+          WORK_DIR: ${{ runner.temp }}/dvdstyler-dmg-test
+          TIMEOUT_SEC: 900
+        run: bash .github/scripts/test-macos-dmg.sh dist/*.dmg
+
+      - name: Upload macOS test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-test-logs
+          path: ${{ runner.temp }}/dvdstyler-dmg-test/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: dist/*
+          if-no-files-found: error

@@ -2,6 +2,9 @@ SUBDIRS = wxVillaLib src locale backgrounds buttons objects data docs templates 
 ACLOCAL_AMFLAGS=-I.
 doc_DATA = AUTHORS COPYING INSTALL README ChangeLog
 
+FFMPEG_BIN = /opt/local/bin/ffmpeg
+FFMPEG_LIB_DIRS =
+
 run: all
 	$(MAKE) -C src run
 
@@ -33,7 +36,7 @@ DVDStyler.app: Info.plist src/dvdstyler docs/*.zip
 	cp /opt/local/bin/dvdauthor DVDStyler.app/Contents/MacOS/
 	cp /opt/local/bin/mplex DVDStyler.app/Contents/MacOS/
 	cp /opt/local/bin/mkisofs DVDStyler.app/Contents/MacOS/
-	cp /opt/local/bin/ffmpeg DVDStyler.app/Contents/MacOS/
+	cp $(FFMPEG_BIN) DVDStyler.app/Contents/MacOS/
 	strip DVDStyler.app/Contents/MacOS/DVDStyler
 	strip DVDStyler.app/Contents/MacOS/spumux
 	strip DVDStyler.app/Contents/MacOS/dvdauthor
@@ -47,13 +50,13 @@ libs:
 	cp /opt/local/bin/dvdauthor DVDStyler.app/Contents/MacOS/
 	cp /opt/local/bin/mplex DVDStyler.app/Contents/MacOS/
 	cp /opt/local/bin/mkisofs DVDStyler.app/Contents/MacOS/
-	cp /opt/local/bin/ffmpeg DVDStyler.app/Contents/MacOS/
-	dylibbundler -od -b -x ./DVDStyler.app/Contents/MacOS/DVDStyler -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
-	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/spumux -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
-	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/dvdauthor -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
-	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/mplex -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
-	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/mkisofs -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
-	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/ffmpeg -d ./DVDStyler.app/Contents/libs/ -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	cp $(FFMPEG_BIN) DVDStyler.app/Contents/MacOS/
+	dylibbundler -od -b -x ./DVDStyler.app/Contents/MacOS/DVDStyler -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/spumux -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/dvdauthor -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/mplex -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/mkisofs -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
+	dylibbundler -of -b -x ./DVDStyler.app/Contents/MacOS/ffmpeg -d ./DVDStyler.app/Contents/libs/ $(FFMPEG_LIB_DIRS) -s /opt/homebrew/lib -s /opt/homebrew/opt/libarchive/lib -s /usr/local/lib -s /opt/local/lib
 	
 dmg:
 	rm -f DVDStyler.dmg DVDStyler-@VERSION@-MacOSX.dmg

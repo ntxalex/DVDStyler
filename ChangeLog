@@ -1,34 +1,17 @@
 Version 3.3 <2027-01-01>
 ------------------------
    
-   * Cross-Platform Build Guides and macOS Bundling Improvements (thanks to thalter)
-   * added GitHub workflow (thanks to thelabcat)
-   * updated ffmpeg to version 9.1 (thanks to thalter and thelabcat)
-   * macos: fully supports retina diplays. Now runs natively on Apple Silicon (thanks to thalter)
-
-Version 3.3 beta 4 <2024-05-26>
--------------------------------
-   
-   * updated ffmpeg to version 7.0
-
-Version 3.3 beta 3 <2022-10-03>
--------------------------------
-   
    * added possibility to specify custom video file for buttons
    * added one more menu template with text based title buttons (thanks to ecodrv)
    * added object 'Caption and rectangle' (thanks to ecodrv)
    * updated ffmpeg to version 5.0
-
-Version 3.3 beta 2 <2022-08-28>
--------------------------------
-   
    * fixed video frame selection dialog
    * added setting "FFmpeg options" to specify transcoding options such as -hwaccel
-
-Version 3.3 beta 1 <2021-12-05>
--------------------------------
-   
    * added menu template "wall" with text based title buttons
+   * Cross-Platform Build Guides and macOS Bundling Improvements (thanks to thalter)
+   * added GitHub workflow (thanks to thelabcat)
+   * updated ffmpeg to version 9.1 (thanks to thalter and thelabcat)
+   * macos: fully supports retina diplays. Now runs natively on Apple Silicon (thanks to thalter)
 
 Version 3.2.1 <2021-11-02>
 --------------------------
